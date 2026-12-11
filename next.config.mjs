@@ -1,28 +1,6 @@
-const isDev = process.env.NODE_ENV !== "production";
-
-// What the browser may load. Everything the app needs comes from its own address
-// (fonts are bundled, photos are served by /api/uploads); nothing else is allowed.
-const csp = [
-  "default-src 'self'",
-  // Next.js puts small inline scripts in each page; development also needs eval for fast refresh.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
-  "media-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'", // the app can't be shown inside another site (stops click-jacking)
-  "frame-src 'none'",
-  "worker-src 'self' blob:",
-  "manifest-src 'self'",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
-].join("; ");
-
+// The Content-Security-Policy is set per request in proxy.js (middleware), because each page gets
+// a fresh one-time script nonce. The headers below are the same on every response.
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: csp },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

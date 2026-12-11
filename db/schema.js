@@ -73,7 +73,19 @@ export const securityEvents = sqliteTable(
   {
     id: id(),
     kind: text("kind", {
-      enum: ["login_ok", "login_failed", "login_blocked", "login_locked", "password_changed", "password_reset", "permission_denied", "sessions_revoked", "role_changed", "2fa_enabled", "2fa_disabled"],
+      enum: [
+        "login_ok",
+        "login_failed",
+        "login_blocked",
+        "login_locked",
+        "password_changed",
+        "password_reset",
+        "permission_denied",
+        "sessions_revoked",
+        "role_changed",
+        "2fa_enabled",
+        "2fa_disabled",
+      ],
     }).notNull(),
     email: text("email").notNull().default(""),
     userId: text("user_id"),
@@ -332,7 +344,9 @@ export const memories = sqliteTable(
 export const announcements = sqliteTable("announcements", {
   id: id(),
   text: text("text").notNull(),
-  tone: text("tone", { enum: ["info", "celebrate", "urgent"] }).notNull().default("info"),
+  tone: text("tone", { enum: ["info", "celebrate", "urgent"] })
+    .notNull()
+    .default("info"),
   /** Hidden automatically after this moment (null = until someone ends it). */
   endsAt: integer("ends_at", { mode: "timestamp_ms" }),
   active: integer("active", { mode: "boolean" }).notNull().default(true),
@@ -367,7 +381,9 @@ export const surveys = sqliteTable("surveys", {
   /** Anonymous: HR sees only totals, never who answered what. */
   anonymous: integer("anonymous", { mode: "boolean" }).notNull().default(true),
   /** once = answer one time; daily = once a day; weekly = once a week (Mon–Sun). */
-  frequency: text("frequency", { enum: ["once", "daily", "weekly"] }).notNull().default("once"),
+  frequency: text("frequency", { enum: ["once", "daily", "weekly"] })
+    .notNull()
+    .default("once"),
   /** "YYYY-MM-DD", India time. */
   startsOn: text("starts_on").notNull(),
   endsOn: text("ends_on"),
@@ -447,3 +463,19 @@ export const revokedSessions = sqliteTable("revoked_sessions", {
   jti: text("jti").primaryKey(),
   expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),
 });
+
+/**
+ * Per-person action counters, one row per person + action + minute. The count is bumped with a single
+ * atomic step in the database, so even a burst of requests sent at the very same instant is counted
+ * correctly and can't slip past a "10 a minute" limit.
+ */
+export const rateLimits = sqliteTable(
+  "rate_limits",
+  {
+    userId: text("user_id").notNull(),
+    action: text("action").notNull(),
+    bucket: integer("bucket").notNull(), // which minute: floor(time in ms / 60000)
+    n: integer("n").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.action, t.bucket] })]
+);

@@ -21,6 +21,7 @@ import {
   loginWaitMs,
   passwordProblem,
   temporaryPassword,
+  withinRateLimit,
 } from "@/lib/security";
 import { getGivenThisMonth, getPoints, getSettings } from "@/lib/queries";
 import { isPermission, SUPER_ADMIN_ONLY } from "@/lib/permissions";
@@ -367,13 +368,8 @@ export async function postTalk(input) {
         replyToId: z.string().max(64).nullish(),
       })
       .parse(input);
-    // Simple flood guard: at most 10 messages a minute per person.
-    const recent = await db
-      .select({ n: sql`count(*)` })
-      .from(s.talkMessages)
-      .where(and(eq(s.talkMessages.authorId, user.id), gte(s.talkMessages.createdAt, new Date(Date.now() - 60_000))))
-      .get();
-    if (Number(recent?.n ?? 0) >= 10) throw new Error("You're posting very fast — wait a minute and try again.");
+    // Flood guard: at most 10 messages a minute per person.
+    if (!(await withinRateLimit(user.id, "talk", 10))) throw new Error("You're posting very fast — wait a minute and try again.");
     let replyToId = null;
     if (d.replyToId) {
       const parent = await db.select({ id: s.talkMessages.id }).from(s.talkMessages).where(eq(s.talkMessages.id, d.replyToId)).get();
@@ -730,6 +726,8 @@ export async function addComment(postId, body) {
   try {
     const user = await assertPermission("feed.comment");
     const text = z.string().trim().min(1, "Write a comment first.").max(500).parse(body);
+    // Flood guard: at most 20 comments a minute per person (stops scripted spam of the feed and notifications).
+    if (!(await withinRateLimit(user.id, "comment", 20))) throw new Error("You're commenting very fast — wait a minute and try again.");
     await db.insert(s.comments).values({ postId, authorId: user.id, body: text });
     const post = await db.select().from(s.posts).where(eq(s.posts.id, postId)).get();
     const recips = await db.select().from(s.postRecipients).where(eq(s.postRecipients.postId, postId));
@@ -769,6 +767,8 @@ export async function reportPost(postId, reason) {
   try {
     const user = await me();
     const text = z.string().trim().min(3, "Tell us briefly what's wrong.").max(200).parse(reason);
+    // Flood guard: at most 10 reports a minute per person.
+    if (!(await withinRateLimit(user.id, "report", 10))) throw new Error("You're reporting very fast — wait a minute and try again.");
     await db.insert(s.reports).values({ postId, reporterId: user.id, reason: text });
     await notify(await usersWith("moderation.manage"), {
       kind: "system",
@@ -1075,8 +1075,16 @@ export async function updateUser(id, input) {
       const role = await guardRoleAssignment(actor, input.roleId);
       patch.roleId = input.roleId;
       await audit(actor.id, "Changed role", `${target.name} → ${role.name}`);
-      await logSecurity("role_changed", { email: target.email, userId: target.id, ip: await clientIp(), detail: `${role.name} by ${actor.name}` });
-      if (role.name === "Super Admin" || ["users.manage", "roles.manage", "settings.manage", "points.manage"].some((p) => role.permissions.includes(p))) {
+      await logSecurity("role_changed", {
+        email: target.email,
+        userId: target.id,
+        ip: await clientIp(),
+        detail: `${role.name} by ${actor.name}`,
+      });
+      if (
+        role.name === "Super Admin" ||
+        ["users.manage", "roles.manage", "settings.manage", "points.manage"].some((p) => role.permissions.includes(p))
+      ) {
         await notify(
           (await usersWith("roles.manage")).filter((u) => u !== actor.id),
           { kind: "system", title: `Security: ${target.name} is now ${role.name} (changed by ${actor.name})`, link: "/admin/users" }
@@ -1778,11 +1786,17 @@ export async function startTwoFactor() {
     if (!user) throw new Error("You need to sign in again.");
     if (user.totpEnabled) throw new Error("Two-step sign-in is already on.");
     const secret = newTotpSecret();
-    await db.update(s.users).set({ totpSecret: sealSecret(secret), totpEnabled: false }).where(eq(s.users.id, user.id));
+    await db
+      .update(s.users)
+      .set({ totpSecret: sealSecret(secret), totpEnabled: false })
+      .where(eq(s.users.id, user.id));
     const { default: QRCode } = await import("qrcode");
     const url = otpauthUrl(secret, user.email);
     const svg = await QRCode.toString(url, { type: "svg", margin: 1, color: { dark: "#0f1633", light: "#ffffff" } });
-    return { ok: true, data: { qr: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`, secret: secret.match(/.{1,4}/g).join(" ") } };
+    return {
+      ok: true,
+      data: { qr: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`, secret: secret.match(/.{1,4}/g).join(" ") },
+    };
   } catch (e) {
     return fail(e);
   }
