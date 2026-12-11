@@ -32,6 +32,8 @@ import "@fontsource/noto-nastaliq-urdu/400.css";
 import "@fontsource/noto-nastaliq-urdu/700.css";
 import "@fontsource/noto-naskh-arabic/400.css";
 import "@fontsource/noto-naskh-arabic/700.css";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "./shell.css";
 import "./pages.css";
@@ -72,6 +74,10 @@ export default async function RootLayout({ children }) {
         <I18nProvider locale={locale} messages={messages} fmtData={fmtData}>
           {children}
         </I18nProvider>
+        {/* Page-load speed and visit counts, shown in Vercel → Speed Insights / Analytics.
+            Live site only; no cookies. Turn both on once in the Vercel project. */}
+        {process.env.VERCEL && <SpeedInsights />}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

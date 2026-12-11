@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath as nextRevalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { and, eq, gte, inArray, lt, sql } from "drizzle-orm";
@@ -29,7 +29,15 @@ import { QUESTION_TYPES, isOpen, istToday, periodFor } from "@/lib/pulse";
 import { addDays as addDaysTo, popupLastDay } from "@/lib/pulse-schedule";
 const addDaysIst = (n) => addDaysTo(istToday(), n);
 import { grantWelcome, runDailyAutoPoints } from "@/lib/autopoints";
+import { COMPANY_TAG } from "@/lib/cached";
 import { attachImages, attachMemoryImage, MAX_PER_POST, removeImagesFor, removeUpload, saveUpload } from "@/lib/uploads";
+
+// Every change refreshes the pages it touches and also clears the cached company data
+// (settings, levels, values, badges, staff list, announcements) so nobody sees stale menus.
+function revalidatePath(...args) {
+  nextRevalidatePath(...args);
+  updateTag(COMPANY_TAG);
+}
 
 async function audit(actorId, action, target = "") {
   await db.insert(s.auditLogs).values({ actorId, action, target });
