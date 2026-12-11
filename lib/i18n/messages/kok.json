@@ -723,5 +723,9 @@
   "talk.hint": "धाडपाक Enter · नव्या ओळीक Shift + Enter",
   "pulse.popup.label": "आयची पल्स",
   "pulse.popup.skip": "आयज खातीर सोडात",
-  "pulse.popup.note": "दिसाक एक फावट दिसता, तुमी पयले फावट ॲप उगडटात तेन्ना"
+  "pulse.popup.note": "दिसाक एक फावट दिसता, तुमी पयले फावट ॲप उगडटात तेन्ना",
+  "login.code.hint": "दोन-पावलांचें साइन-इन चालू आसा. तुमचें ऑथेंटिकेटर ॲप उगडात आनी Wall of Frames चो 6-आंकड्यांचो कोड बरयात.",
+  "login.code.placeholder": "6-आंकड्यांचो कोड",
+  "login.code.submit": "तपासून साइन इन करात",
+  "login.code.back": "दुसरें खातें वापरात"
 }

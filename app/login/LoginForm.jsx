@@ -8,6 +8,7 @@ import styles from "./login.module.css";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguagePicker } from "@/components/LanguagePicker";
 import { useI18n } from "@/components/I18nProvider";
+import { Logo } from "@/components/Logo";
 
 const DEMO_PASSWORD = "avazone123";
 
@@ -43,9 +44,7 @@ export function LoginForm({ demo }) {
     <main className={styles.wrap}>
       <section className={styles.art}>
         <div className={styles.artBrand}>
-          <span className="brand-mark" style={{ width: 36, height: 36, fontSize: 18, borderRadius: 9 }}>
-            W
-          </span>
+          <Logo size={40} className="brand-logo" />
           <span style={{ flex: 1 }}>Wall of Frames</span>
           <LanguagePicker signedIn={false} />
           <ThemeToggle signedIn={false} />
@@ -83,6 +82,38 @@ export function LoginForm({ demo }) {
           <p className="secondary">{t("login.sub", { company: "AvadheshCo" })}</p>
         </div>
 
+        {state?.needCode ? (
+          <form action={action} className={styles.form}>
+            <p className="secondary" style={{ textAlign: "center" }}>
+              {t("login.code.hint")}
+            </p>
+            <div className={styles.fields}>
+              <input
+                name="code"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9 ]{6,7}"
+                maxLength={7}
+                placeholder={t("login.code.placeholder")}
+                aria-label={t("login.code.placeholder")}
+                autoFocus
+                required
+                style={{ textAlign: "center", letterSpacing: "0.3em", fontSize: 20 }}
+              />
+            </div>
+            {state.error && (
+              <p className={styles.error} role="alert">
+                {state.error}
+              </p>
+            )}
+            <button type="submit" className="btn btn-filled btn-lg" disabled={pending} style={{ width: "100%" }}>
+              {pending ? t("login.submitting") : t("login.code.submit")}
+            </button>
+            <a href="/login" className="footnote" style={{ textAlign: "center", color: "var(--accent)" }}>
+              {t("login.code.back")}
+            </a>
+          </form>
+        ) : (
         <form ref={formRef} action={action} className={styles.form}>
           <div className={styles.fields}>
             <input
@@ -116,6 +147,7 @@ export function LoginForm({ demo }) {
             {t("login.forgot")}
           </p>
         </form>
+        )}
 
         {demo && (
           <section className={styles.demo} aria-label={t("login.demo.label")}>

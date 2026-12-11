@@ -723,5 +723,9 @@
   "talk.hint": "ಕಳುಹಿಸಲು Enter · ಹೊಸ ಸಾಲಿಗೆ Shift + Enter",
   "pulse.popup.label": "ಇಂದಿನ ಪಲ್ಸ್",
   "pulse.popup.skip": "ಇಂದಿಗೆ ಬಿಟ್ಟುಬಿಡಿ",
-  "pulse.popup.note": "ದಿನಕ್ಕೆ ಒಮ್ಮೆ, ನೀವು ಮೊದಲ ಬಾರಿ ಆ್ಯಪ್ ತೆರೆದಾಗ ಕಾಣಿಸುತ್ತದೆ"
+  "pulse.popup.note": "ದಿನಕ್ಕೆ ಒಮ್ಮೆ, ನೀವು ಮೊದಲ ಬಾರಿ ಆ್ಯಪ್ ತೆರೆದಾಗ ಕಾಣಿಸುತ್ತದೆ",
+  "login.code.hint": "ಎರಡು-ಹಂತದ ಸೈನ್-ಇನ್ ಆನ್ ಆಗಿದೆ. ನಿಮ್ಮ ಅಥೆಂಟಿಕೇಟರ್ ಆ್ಯಪ್ ತೆರೆದು Wall of Frames ನ 6-ಅಂಕಿಯ ಕೋಡ್ ಟೈಪ್ ಮಾಡಿ.",
+  "login.code.placeholder": "6-ಅಂಕಿಯ ಕೋಡ್",
+  "login.code.submit": "ಪರಿಶೀಲಿಸಿ ಸೈನ್ ಇನ್ ಮಾಡಿ",
+  "login.code.back": "ಬೇರೆ ಖಾತೆ ಬಳಸಿ"
 }

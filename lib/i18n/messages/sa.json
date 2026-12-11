@@ -723,5 +723,9 @@
   "talk.hint": "प्रेषणाय Enter · नवपङ्क्त्यै Shift + Enter",
   "pulse.popup.label": "अद्यतनं स्पन्दनम्",
   "pulse.popup.skip": "अद्य त्यजतु",
-  "pulse.popup.note": "दिने एकवारं दृश्यते, यदा प्रथमवारम् एप् उद्घाटयति"
+  "pulse.popup.note": "दिने एकवारं दृश्यते, यदा प्रथमवारम् एप् उद्घाटयति",
+  "login.code.hint": "द्वि-चरण-प्रवेशः सक्रियः अस्ति। प्रमाणक-एप् उद्घाट्य Wall of Frames इत्यस्य षडङ्क-कूटं लिखतु।",
+  "login.code.placeholder": "षडङ्क-कूटम्",
+  "login.code.submit": "परीक्ष्य प्रविशतु",
+  "login.code.back": "अन्यत् खातं प्रयुङ्क्ताम्"
 }

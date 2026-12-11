@@ -57,6 +57,9 @@ export const users = sqliteTable(
     lastSeenAt: integer("last_seen_at", { mode: "timestamp_ms" }),
     /** Set after an invite, a reset or a weak password: the person must pick a new password before using the app. */
     mustChangePassword: integer("must_change_password", { mode: "boolean" }).notNull().default(false),
+    /** Two-step sign-in: the authenticator secret (encrypted), and whether it's switched on. */
+    totpSecret: text("totp_secret"),
+    totpEnabled: integer("totp_enabled", { mode: "boolean" }).notNull().default(false),
     /** Bumped on password change/reset/deactivation — every older sign-in cookie stops working. */
     sessionVersion: integer("session_version").notNull().default(0),
     passwordChangedAt: integer("password_changed_at", { mode: "timestamp_ms" }),
@@ -70,7 +73,7 @@ export const securityEvents = sqliteTable(
   {
     id: id(),
     kind: text("kind", {
-      enum: ["login_ok", "login_failed", "login_blocked", "login_locked", "password_changed", "password_reset", "permission_denied", "sessions_revoked"],
+      enum: ["login_ok", "login_failed", "login_blocked", "login_locked", "password_changed", "password_reset", "permission_denied", "sessions_revoked", "role_changed", "2fa_enabled", "2fa_disabled"],
     }).notNull(),
     email: text("email").notNull().default(""),
     userId: text("user_id"),
@@ -438,3 +441,9 @@ export const surveyAnswers = sqliteTable(
   },
   (t) => [index("survey_ans_q_idx").on(t.questionId)]
 );
+
+/** Sign-in cookies that were signed out (by id), so a copied cookie stops working right away. */
+export const revokedSessions = sqliteTable("revoked_sessions", {
+  jti: text("jti").primaryKey(),
+  expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),
+});

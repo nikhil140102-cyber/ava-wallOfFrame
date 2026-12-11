@@ -6,8 +6,9 @@ import { useApp } from "@/components/shell/AppContext";
 import { changePassword, setPreferences, signOutEverywhere, updateProfile } from "@/app/actions";
 import { useI18n } from "@/components/I18nProvider";
 import { LanguagePicker } from "@/components/LanguagePicker";
+import { TwoFactorSetup } from "@/components/TwoFactorSetup";
 
-export function SettingsForm({ profile, theme: initialTheme, emailNotifications, role, allowed }) {
+export function SettingsForm({ profile, theme: initialTheme, emailNotifications, role, allowed, twoFactor }) {
   const { toast } = useApp();
   const { t } = useI18n();
   const [p, setP] = useState(profile);
@@ -123,6 +124,15 @@ export function SettingsForm({ profile, theme: initialTheme, emailNotifications,
         </div>
         <p className="group-footer">{t("settings.notifications.hint")}</p>
       </section>
+
+      {twoFactor?.show && (
+        <section className="group-block" id="two-step">
+          <div className="section-label">Two-step sign-in</div>
+          <div className="card card-pad">
+            <TwoFactorSetup enabled={twoFactor.enabled} required={twoFactor.required} toast={toast} />
+          </div>
+        </section>
+      )}
 
       <section className="group-block">
         <div className="section-label">{t("settings.password.heading")}</div>

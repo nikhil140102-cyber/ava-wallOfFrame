@@ -3,12 +3,14 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import { and, eq, gte, inArray, sql } from "drizzle-orm";
+import { and, eq, gte, inArray, lt, sql } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { db, schema as s } from "@/db";
-import { assertPermission, getCurrentUser } from "@/lib/auth";
+import { assertPermission, getCurrentUser, require2faForAdmins } from "@/lib/auth";
 import { createSession, destroySession } from "@/lib/session";
+import { MFA_COOKIE, mfaCookieOptions, signMfaTicket, verifyMfaTicket } from "@/lib/session-token";
+import { newTotpSecret, openSecret, otpauthUrl, sealSecret, verifyTotp } from "@/lib/totp";
 import {
   DEMO_MODE,
   DUMMY_HASH,
@@ -24,7 +26,8 @@ import { getGivenThisMonth, getPoints, getSettings } from "@/lib/queries";
 import { isPermission, SUPER_ADMIN_ONLY } from "@/lib/permissions";
 import { isLocale } from "@/lib/i18n/locales";
 import { QUESTION_TYPES, isOpen, istToday, periodFor } from "@/lib/pulse";
-import { popupLastDay } from "@/lib/pulse-schedule";
+import { addDays as addDaysTo, popupLastDay } from "@/lib/pulse-schedule";
+const addDaysIst = (n) => addDaysTo(istToday(), n);
 import { grantWelcome, runDailyAutoPoints } from "@/lib/autopoints";
 import { attachImages, attachMemoryImage, MAX_PER_POST, removeImagesFor, removeUpload, saveUpload } from "@/lib/uploads";
 
@@ -36,6 +39,7 @@ async function me() {
   const u = await getCurrentUser();
   if (!u) throw new Error("You need to sign in again.");
   if (u.mustChangePassword) throw new Error("Choose a new password first.");
+  if (u.needs2fa) throw new Error("Turn on two-step sign-in first (Settings → Two-step sign-in).");
   return u;
 }
 
@@ -62,7 +66,9 @@ async function usersWith(permission) {
 
 // ---------------------------------------------------------------- Auth
 
-export async function login(_, form) {
+export async function login(prev, form) {
+  // Step 2 of two-step sign-in: the 6-digit code from the authenticator app.
+  if (form.get("code") !== null) return loginWithCode(form);
   const email = String(form.get("email") ?? "")
     .trim()
     .toLowerCase()
@@ -89,14 +95,29 @@ export async function login(_, form) {
     if (user && (await loginWaitMs(email, ""))) {
       await logSecurity("login_locked", { email, userId: user.id, ip, detail: "5 wrong passwords in 15 minutes" });
       await audit(null, "Sign-in paused after 5 wrong passwords", user.name);
+      // Alert: someone may be guessing this person's password.
+      await notify(await usersWith("roles.manage"), {
+        kind: "system",
+        title: `Security: sign-in for ${user.name} paused after 5 wrong passwords${ip ? ` (network ${ip})` : ""}. If it wasn't them, reset their password.`,
+        link: "/admin/audit",
+      });
     }
     return { ok: false, error: "That email and password don't match." };
   }
   if (!user.active) return { ok: false, error: "This account has been deactivated. Contact HR." };
 
+  // Two-step sign-in is on: hold the sign-in until the 6-digit code is checked (5 minutes).
+  if (user.totpEnabled && user.totpSecret) {
+    (await cookies()).set(MFA_COOKIE, await signMfaTicket(user.id, user.sessionVersion ?? 0), mfaCookieOptions());
+    return { ok: false, needCode: true, email };
+  }
+  return finishLogin(user, email, password, ip);
+}
+
+async function finishLogin(user, email, password, ip) {
   await clearLoginFailures(email);
   // A weak password (e.g. the old shared demo password) must be replaced before using the live app.
-  const mustChange = user.mustChangePassword || (!DEMO_MODE && passwordProblem(password, user) !== null);
+  const mustChange = user.mustChangePassword || (password !== null && !DEMO_MODE && passwordProblem(password, user) !== null);
   await db
     .update(s.users)
     .set({ lastSeenAt: new Date(), ...(mustChange && !user.mustChangePassword ? { mustChangePassword: true } : {}) })
@@ -104,6 +125,32 @@ export async function login(_, form) {
   await createSession(user.id, user.sessionVersion ?? 0);
   await logSecurity("login_ok", { email, userId: user.id, ip });
   redirect(mustChange ? "/change-password" : "/home");
+}
+
+async function loginWithCode(form) {
+  const jar = await cookies();
+  const ticket = await verifyMfaTicket(jar.get(MFA_COOKIE)?.value);
+  const ip = await clientIp();
+  if (!ticket) return { ok: false, error: "That took too long. Please sign in again." };
+  const user = await db.select().from(s.users).where(eq(s.users.id, ticket.id)).get();
+  if (!user || !user.active || (user.sessionVersion ?? 0) !== ticket.sv) {
+    jar.delete(MFA_COOKIE);
+    return { ok: false, error: "Please sign in again." };
+  }
+  const wait = await loginWaitMs(user.email, ip);
+  if (wait) {
+    jar.delete(MFA_COOKIE);
+    await logSecurity("login_blocked", { email: user.email, ip, detail: "2-step code" });
+    return { ok: false, error: `Too many tries. Please wait ${Math.ceil(wait / 60000)} minutes and try again.` };
+  }
+  const secret = openSecret(user.totpSecret);
+  if (!secret || !verifyTotp(secret, form.get("code"))) {
+    await logSecurity("login_failed", { email: user.email, userId: user.id, ip, detail: "wrong 2-step code" });
+    return { ok: false, needCode: true, email: user.email, error: "That code didn't work. Check your authenticator app and try again." };
+  }
+  jar.delete(MFA_COOKIE);
+  // The password was already checked in step 1; pass null so the weak-password check keeps its earlier result.
+  return finishLogin(user, user.email, null, ip);
 }
 
 export async function logout() {
@@ -586,6 +633,8 @@ export async function markPopupSeen() {
   try {
     const user = await me();
     await db.insert(s.pulsePopupSeen).values({ userId: user.id, day: istToday() }).onConflictDoNothing();
+    // Keep 60 days of "seen" marks.
+    if (Math.random() < 0.02) await db.delete(s.pulsePopupSeen).where(lt(s.pulsePopupSeen.day, addDaysIst(-60)));
     return { ok: true };
   } catch (e) {
     return fail(e);
@@ -1018,6 +1067,13 @@ export async function updateUser(id, input) {
       const role = await guardRoleAssignment(actor, input.roleId);
       patch.roleId = input.roleId;
       await audit(actor.id, "Changed role", `${target.name} → ${role.name}`);
+      await logSecurity("role_changed", { email: target.email, userId: target.id, ip: await clientIp(), detail: `${role.name} by ${actor.name}` });
+      if (role.name === "Super Admin" || ["users.manage", "roles.manage", "settings.manage", "points.manage"].some((p) => role.permissions.includes(p))) {
+        await notify(
+          (await usersWith("roles.manage")).filter((u) => u !== actor.id),
+          { kind: "system", title: `Security: ${target.name} is now ${role.name} (changed by ${actor.name})`, link: "/admin/users" }
+        );
+      }
     }
     if (input.active !== undefined && input.active !== target.active) {
       if (id === actor.id) throw new Error("You can't deactivate yourself.");
@@ -1059,12 +1115,20 @@ export async function resetPassword(id) {
     const actor = await assertPermission("users.manage");
     const target = await db.select().from(s.users).where(eq(s.users.id, id)).get();
     if (!target) throw new Error("User not found.");
+    // HR can't take over a Super Admin (or anyone who manages roles) by resetting their password.
+    if (id !== actor.id && !actor.can("roles.manage")) {
+      const targetRole = await db.select().from(s.roles).where(eq(s.roles.id, target.roleId)).get();
+      if (targetRole && isProtectedRole(targetRole)) throw new Error(`Only the Super Admin can reset ${target.name}'s password.`);
+    }
     const password = temporaryPassword();
     await db
       .update(s.users)
       .set({
         passwordHash: await bcrypt.hash(password, 10),
         mustChangePassword: true,
+        // A reset also turns off two-step sign-in (e.g. a lost phone); they set it up again after signing in.
+        totpEnabled: false,
+        totpSecret: null,
         // Signs them out everywhere: whoever had their old password loses access now.
         sessionVersion: (target.sessionVersion ?? 0) + 1,
       })
@@ -1187,6 +1251,7 @@ export async function saveLevels(input) {
 const settingsSchema = z.object({
   companyName: z.string().trim().min(2),
   allowSelf: z.boolean(),
+  require2faAdmins: z.boolean().optional(),
 });
 
 export async function saveSettings(input) {
@@ -1196,6 +1261,7 @@ export async function saveSettings(input) {
     const rows = [
       { key: "company_name", value: d.companyName },
       { key: "allow_self", value: String(d.allowSelf) },
+      ...(d.require2faAdmins === undefined ? [] : [{ key: "require_2fa_admins", value: String(d.require2faAdmins) }]),
     ];
     for (const r of rows)
       await db
@@ -1693,4 +1759,58 @@ export async function setGuestLocale(locale) {
   if (!isLocale(locale)) return { ok: false, error: "Unknown language." };
   (await cookies()).set("wof_locale", locale, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
   return { ok: true };
+}
+
+// ---------------------------------------------------------------- Two-step sign-in
+
+/** Step 1 of turning it on: a new secret + QR code. Not active until confirmTwoFactor() checks a code. */
+export async function startTwoFactor() {
+  try {
+    const user = await getCurrentUser();
+    if (!user) throw new Error("You need to sign in again.");
+    if (user.totpEnabled) throw new Error("Two-step sign-in is already on.");
+    const secret = newTotpSecret();
+    await db.update(s.users).set({ totpSecret: sealSecret(secret), totpEnabled: false }).where(eq(s.users.id, user.id));
+    const { default: QRCode } = await import("qrcode");
+    const url = otpauthUrl(secret, user.email);
+    const svg = await QRCode.toString(url, { type: "svg", margin: 1, color: { dark: "#0f1633", light: "#ffffff" } });
+    return { ok: true, data: { qr: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`, secret: secret.match(/.{1,4}/g).join(" ") } };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function confirmTwoFactor(code) {
+  try {
+    const user = await getCurrentUser();
+    if (!user) throw new Error("You need to sign in again.");
+    const row = await db.select({ secret: s.users.totpSecret }).from(s.users).where(eq(s.users.id, user.id)).get();
+    const secret = openSecret(row?.secret);
+    if (!secret) throw new Error("Start again: scan a new QR code.");
+    if (!verifyTotp(secret, code)) throw new Error("That code didn't work. Check the 6 digits in your app and try again.");
+    await db.update(s.users).set({ totpEnabled: true }).where(eq(s.users.id, user.id));
+    await logSecurity("2fa_enabled", { email: user.email, userId: user.id, ip: await clientIp() });
+    await audit(user.id, "Turned on two-step sign-in");
+    revalidatePath("/", "layout");
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function disableTwoFactor(code) {
+  try {
+    const user = await me();
+    if (user.isAdmin && (await require2faForAdmins())) throw new Error("Admins must keep two-step sign-in on.");
+    const row = await db.select({ secret: s.users.totpSecret }).from(s.users).where(eq(s.users.id, user.id)).get();
+    const secret = openSecret(row?.secret);
+    if (!secret || !verifyTotp(secret, code)) throw new Error("That code didn't work.");
+    await db.update(s.users).set({ totpEnabled: false, totpSecret: null }).where(eq(s.users.id, user.id));
+    await logSecurity("2fa_disabled", { email: user.email, userId: user.id, ip: await clientIp() });
+    await audit(user.id, "Turned off two-step sign-in");
+    revalidatePath("/", "layout");
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
 }

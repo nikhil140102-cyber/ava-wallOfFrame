@@ -9,6 +9,7 @@ import { Avatar, LevelPill } from "../Avatar";
 import { useApp } from "./AppContext";
 import { logout } from "@/app/actions";
 import { useI18n } from "@/components/I18nProvider";
+import { Logo } from "../Logo";
 
 export function Sidebar({ open, onClose }) {
   const { data, can, openRecognize, openPalette } = useApp();
@@ -68,7 +69,7 @@ export function Sidebar({ open, onClose }) {
       {open && <div className="sidebar-scrim" onClick={onClose} />}
       <aside className="sidebar" data-open={open || undefined} aria-label={t("nav.sidebar")}>
         <div className="sidebar-brand">
-          <span className="brand-mark">W</span>
+          <Logo size={34} className="brand-logo" />
           <div style={{ flex: 1, minWidth: 0 }}>
             <b>Wall of Frames</b>
             <span>{data.companyName}</span>

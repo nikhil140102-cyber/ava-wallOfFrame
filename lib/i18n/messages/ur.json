@@ -723,5 +723,9 @@
   "talk.hint": "بھیجنے کے لیے Enter · نئی لائن کے لیے Shift + Enter",
   "pulse.popup.label": "آج کی پلس",
   "pulse.popup.skip": "آج کے لیے چھوڑ دیں",
-  "pulse.popup.note": "دن میں ایک بار دکھتا ہے، جب آپ پہلی بار ایپ کھولتے ہیں"
+  "pulse.popup.note": "دن میں ایک بار دکھتا ہے، جب آپ پہلی بار ایپ کھولتے ہیں",
+  "login.code.hint": "دو مرحلوں والا سائن اِن آن ہے۔ اپنی آتھینٹیکیٹر ایپ کھولیں اور Wall of Frames کا 6 ہندسوں کا کوڈ لکھیں۔",
+  "login.code.placeholder": "6 ہندسوں کا کوڈ",
+  "login.code.submit": "تصدیق کر کے سائن اِن کریں",
+  "login.code.back": "دوسرا اکاؤنٹ استعمال کریں"
 }

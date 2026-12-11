@@ -723,5 +723,9 @@
   "talk.hint": "મોકલવા માટે Enter · નવી લાઇન માટે Shift + Enter",
   "pulse.popup.label": "આજની પલ્સ",
   "pulse.popup.skip": "આજ માટે છોડો",
-  "pulse.popup.note": "દિવસમાં એક વાર દેખાય છે, જ્યારે તમે પહેલી વાર ઍપ ખોલો"
+  "pulse.popup.note": "દિવસમાં એક વાર દેખાય છે, જ્યારે તમે પહેલી વાર ઍપ ખોલો",
+  "login.code.hint": "બે-પગલાંનું સાઇન-ઇન ચાલુ છે. તમારી ઑથેન્ટિકેટર ઍપ ખોલો અને Wall of Frames માટેનો 6-અંકનો કોડ લખો.",
+  "login.code.placeholder": "6-અંકનો કોડ",
+  "login.code.submit": "ચકાસો અને સાઇન ઇન કરો",
+  "login.code.back": "બીજું એકાઉન્ટ વાપરો"
 }

@@ -723,5 +723,9 @@
   "talk.hint": "भेजने आस्तै Enter · नमीं लाइन आस्तै Shift + Enter",
   "pulse.popup.label": "अज्जै दी पल्स",
   "pulse.popup.skip": "अज्जै आस्तै छोड़ो",
-  "pulse.popup.note": "दिनै च इक बारी दिक्खदा ऐ, जदूं तुस पैह्ली बारी ऐप खोह्लदे ओ"
+  "pulse.popup.note": "दिनै च इक बारी दिक्खदा ऐ, जदूं तुस पैह्ली बारी ऐप खोह्लदे ओ",
+  "login.code.hint": "दो-कदम साइन-इन चालू ऐ। अपना ऑथेंटिकेटर ऐप खोह्लो ते Wall of Frames दा 6-अंकें दा कोड लिखो।",
+  "login.code.placeholder": "6-अंकें दा कोड",
+  "login.code.submit": "जांच करियै साइन इन करो",
+  "login.code.back": "दूआ खाता बरतो"
 }

@@ -33,6 +33,8 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
   { key: "X-DNS-Prefetch-Control", value: "off" },
+  // Internal app: search engines must not list any page.
+  { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
 ];
 
 /** @type {import('next').NextConfig} */

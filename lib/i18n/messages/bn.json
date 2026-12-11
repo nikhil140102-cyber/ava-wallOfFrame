@@ -723,5 +723,9 @@
   "talk.hint": "পাঠাতে Enter · নতুন লাইনের জন্য Shift + Enter",
   "pulse.popup.label": "আজকের পালস",
   "pulse.popup.skip": "আজকের মতো এড়িয়ে যান",
-  "pulse.popup.note": "দিনে একবার দেখায়, অ্যাপ প্রথম খোলার সময়"
+  "pulse.popup.note": "দিনে একবার দেখায়, অ্যাপ প্রথম খোলার সময়",
+  "login.code.hint": "দুই-ধাপের সাইন-ইন চালু আছে। আপনার অথেন্টিকেটর অ্যাপ খুলে Wall of Frames-এর ৬-সংখ্যার কোড লিখুন।",
+  "login.code.placeholder": "৬-সংখ্যার কোড",
+  "login.code.submit": "যাচাই করে সাইন ইন করুন",
+  "login.code.back": "অন্য অ্যাকাউন্ট ব্যবহার করুন"
 }

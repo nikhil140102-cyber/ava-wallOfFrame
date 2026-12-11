@@ -9,8 +9,8 @@ import { PageHelp } from "@/components/PageHelp";
 
 export function CompanySettings({ settings, values }) {
   const { toast, can } = useApp();
-  const [f, setF] = useState({ companyName: settings.companyName, allowSelf: settings.allowSelf });
-  const base = { companyName: settings.companyName, allowSelf: settings.allowSelf };
+  const base = { companyName: settings.companyName, allowSelf: settings.allowSelf, require2faAdmins: settings.require2faAdmins };
+  const [f, setF] = useState(base);
   const [newValue, setNewValue] = useState({ name: "", description: "" });
   const dirty = JSON.stringify(f) !== JSON.stringify(base);
 
@@ -79,6 +79,27 @@ export function CompanySettings({ settings, values }) {
               aria-checked={f.allowSelf}
               aria-label="Allow self-recognition"
               onClick={() => setF({ ...f, allowSelf: !f.allowSelf })}
+            />
+          </div>
+        </div>
+        <div className="section-label" style={{ marginTop: 18 }}>
+          Security
+        </div>
+        <div className="group">
+          <div className="group-item">
+            <span style={{ flex: 1 }}>
+              Require two-step sign-in for admins
+              <span className="caption" style={{ display: "block" }}>
+                Super Admin, HR and anyone who can change accounts, roles, points or settings must use an authenticator app
+                code when signing in. They set it up the next time they open the app.
+              </span>
+            </span>
+            <button
+              className="switch"
+              role="switch"
+              aria-checked={f.require2faAdmins}
+              aria-label="Require two-step sign-in for admins"
+              onClick={() => setF({ ...f, require2faAdmins: !f.require2faAdmins })}
             />
           </div>
         </div>

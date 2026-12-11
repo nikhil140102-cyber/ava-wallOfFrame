@@ -1,0 +1,8 @@
+# gitleaks settings: use the standard rules, minus known false alarms.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Not secrets"
+paths = ['''\.env\.example$''', '''^\.next/''', '''^node_modules/''']
+regexes = ['''key = '[a-z0-9_]+' ''', '''categories_v2''', '''grant_surveys_manage''']

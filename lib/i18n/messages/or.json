@@ -723,5 +723,9 @@
   "talk.hint": "ପଠାଇବାକୁ Enter · ନୂଆ ଧାଡ଼ି ପାଇଁ Shift + Enter",
   "pulse.popup.label": "ଆଜିର ପଲ୍ସ",
   "pulse.popup.skip": "ଆଜି ପାଇଁ ଛାଡନ୍ତୁ",
-  "pulse.popup.note": "ଦିନରେ ଥରେ ଦେଖାଯାଏ, ଆପଣ ପ୍ରଥମ ଥର ଆପ୍ ଖୋଲିଲେ"
+  "pulse.popup.note": "ଦିନରେ ଥରେ ଦେଖାଯାଏ, ଆପଣ ପ୍ରଥମ ଥର ଆପ୍ ଖୋଲିଲେ",
+  "login.code.hint": "ଦୁଇ-ପାଦ ସାଇନ୍-ଇନ୍ ଚାଲୁ ଅଛି। ଆପଣଙ୍କ ଅଥେଣ୍ଟିକେଟର୍ ଆପ୍ ଖୋଲି Wall of Frames ର 6-ଅଙ୍କ କୋଡ୍ ଲେଖନ୍ତୁ।",
+  "login.code.placeholder": "6-ଅଙ୍କ କୋଡ୍",
+  "login.code.submit": "ଯାଞ୍ଚ କରି ସାଇନ୍ ଇନ୍ କରନ୍ତୁ",
+  "login.code.back": "ଅନ୍ୟ ଆକାଉଣ୍ଟ ବ୍ୟବହାର କରନ୍ତୁ"
 }

@@ -13,3 +13,8 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+  # Keeps the security scanners above up to date too.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

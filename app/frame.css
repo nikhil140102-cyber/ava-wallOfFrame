@@ -429,3 +429,11 @@ body {
     background-clip: content-box;
   }
 }
+
+/* The logo in the sidebar, sign-in page and phone bar */
+.brand-logo {
+  flex: none;
+  display: block;
+  border-radius: 24%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}

@@ -723,5 +723,9 @@
   "talk.hint": "পঠিয়াবলৈ Enter · নতুন শাৰীৰ বাবে Shift + Enter",
   "pulse.popup.label": "আজিৰ পাল্‌ছ",
   "pulse.popup.skip": "আজিৰ বাবে এৰি দিয়ক",
-  "pulse.popup.note": "দিনে এবাৰ দেখুৱায়, এপ প্ৰথমবাৰ খোলোঁতে"
+  "pulse.popup.note": "দিনে এবাৰ দেখুৱায়, এপ প্ৰথমবাৰ খোলোঁতে",
+  "login.code.hint": "দুই-পদক্ষেপৰ চাইন-ইন অন আছে। আপোনাৰ অথেণ্টিকেটৰ এপ খুলি Wall of Frames-ৰ ৬-অংকৰ ক'ড লিখক।",
+  "login.code.placeholder": "৬-অংকৰ ক'ড",
+  "login.code.submit": "পৰীক্ষা কৰি চাইন ইন কৰক",
+  "login.code.back": "অন্য একাউণ্ট ব্যৱহাৰ কৰক"
 }

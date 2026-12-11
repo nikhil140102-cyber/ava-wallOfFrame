@@ -723,5 +723,9 @@
   "talk.hint": "ਭੇਜਣ ਲਈ Enter · ਨਵੀਂ ਲਾਈਨ ਲਈ Shift + Enter",
   "pulse.popup.label": "ਅੱਜ ਦੀ ਪਲਸ",
   "pulse.popup.skip": "ਅੱਜ ਲਈ ਛੱਡੋ",
-  "pulse.popup.note": "ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ ਦਿਖਦਾ ਹੈ, ਜਦੋਂ ਤੁਸੀਂ ਪਹਿਲੀ ਵਾਰ ਐਪ ਖੋਲ੍ਹਦੇ ਹੋ"
+  "pulse.popup.note": "ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ ਦਿਖਦਾ ਹੈ, ਜਦੋਂ ਤੁਸੀਂ ਪਹਿਲੀ ਵਾਰ ਐਪ ਖੋਲ੍ਹਦੇ ਹੋ",
+  "login.code.hint": "ਦੋ-ਕਦਮੀ ਸਾਈਨ-ਇਨ ਚਾਲੂ ਹੈ। ਆਪਣੀ ਔਥੈਂਟੀਕੇਟਰ ਐਪ ਖੋਲ੍ਹੋ ਅਤੇ Wall of Frames ਦਾ 6-ਅੰਕਾਂ ਦਾ ਕੋਡ ਲਿਖੋ।",
+  "login.code.placeholder": "6-ਅੰਕਾਂ ਦਾ ਕੋਡ",
+  "login.code.submit": "ਜਾਂਚ ਕਰਕੇ ਸਾਈਨ ਇਨ ਕਰੋ",
+  "login.code.back": "ਕੋਈ ਹੋਰ ਖਾਤਾ ਵਰਤੋ"
 }

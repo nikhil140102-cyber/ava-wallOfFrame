@@ -723,5 +723,9 @@
   "talk.hint": "हरनो Enter · गोदान सारिनि थाखाय Shift + Enter",
   "pulse.popup.label": "दिनैनि पाल्स",
   "pulse.popup.skip": "दिनैनि थाखाय बाद हो",
-  "pulse.popup.note": "सानसेयाव मोनसेबार नुथाङो, एप गिबि खेव खोलायनाय समाव"
+  "pulse.popup.note": "सानसेयाव मोनसेबार नुथाङो, एप गिबि खेव खोलायनाय समाव",
+  "login.code.hint": "नै-थाखोनि साइन-इन खेव। नोंथांनि अथेन्टिकेटर एप खेव खालामना Wall of Frames-नि ६-अंकनि कʼड लिर।",
+  "login.code.placeholder": "६-अंकनि कʼड",
+  "login.code.submit": "नायगिरना साइन इन खालाम",
+  "login.code.back": "गुबुन एकाउन्ट बाहाय"
 }

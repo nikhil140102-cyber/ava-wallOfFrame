@@ -13,6 +13,7 @@ import { ThemeToggle } from "../ThemeToggle";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { useI18n } from "@/components/I18nProvider";
 import { PulsePopup } from "../PulsePopup";
+import { Logo } from "../Logo";
 
 function UrlSignals() {
   const params = useSearchParams();
@@ -44,7 +45,9 @@ function Frame({ children }) {
           <button className="icon-btn" onClick={() => setOpen(true)} aria-label={t("nav.openNavigation")}>
             <Icon name="sidebar" size={20} />
           </button>
-          <b>Wall of Frames</b>
+          <b className="row" style={{ gap: 8 }}>
+            <Logo size={26} className="brand-logo" /> Wall of Frames
+          </b>
           <span className="row" style={{ gap: 4 }}>
             <ThemeToggle className="icon-btn" />
             <button className="icon-btn" onClick={openPalette} aria-label={t("nav.search")}>

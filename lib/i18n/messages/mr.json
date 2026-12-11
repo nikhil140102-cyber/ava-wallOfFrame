@@ -723,5 +723,9 @@
   "talk.hint": "पाठवण्यासाठी Enter · नवीन ओळीसाठी Shift + Enter",
   "pulse.popup.label": "आजची पल्स",
   "pulse.popup.skip": "आजसाठी वगळा",
-  "pulse.popup.note": "दिवसातून एकदा दिसते, तुम्ही पहिल्यांदा ॲप उघडता तेव्हा"
+  "pulse.popup.note": "दिवसातून एकदा दिसते, तुम्ही पहिल्यांदा ॲप उघडता तेव्हा",
+  "login.code.hint": "दोन-टप्प्यांचे साइन-इन चालू आहे. तुमचे ऑथेंटिकेटर ॲप उघडा आणि Wall of Frames चा 6-अंकी कोड टाइप करा.",
+  "login.code.placeholder": "6-अंकी कोड",
+  "login.code.submit": "तपासून साइन इन करा",
+  "login.code.back": "दुसरे खाते वापरा"
 }

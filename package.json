@@ -2,7 +2,7 @@
   "name": "wall-of-frames",
   "version": "1.0.0",
   "private": true,
-  "description": "AvaZone Wall of Frames \u2014 internal recognition platform",
+  "description": "AvaZone Wall of Frames — internal recognition platform",
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/i18n-merge.mjs && next build",
@@ -36,6 +36,7 @@
     "drizzle-orm": "^0.45.4",
     "jose": "^6.2.12",
     "next": "^16.4.5",
+    "qrcode": "^1.5.4",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "server-only": "^0.0.1",

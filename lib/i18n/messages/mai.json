@@ -723,5 +723,9 @@
   "talk.hint": "पठेबाक लेल Enter · नव पाँतीक लेल Shift + Enter",
   "pulse.popup.label": "आजुक पल्स",
   "pulse.popup.skip": "आजुक लेल छोड़ू",
-  "pulse.popup.note": "दिन मे एक बेर देखाइत अछि, जखन अहाँ पहिल बेर ऐप खोलैत छी"
+  "pulse.popup.note": "दिन मे एक बेर देखाइत अछि, जखन अहाँ पहिल बेर ऐप खोलैत छी",
+  "login.code.hint": "दू-चरण साइन-इन चालू अछि। अपन ऑथेंटिकेटर ऐप खोलू आ Wall of Frames केर 6-अंकक कोड लिखू।",
+  "login.code.placeholder": "6-अंकक कोड",
+  "login.code.submit": "जाँचि कऽ साइन इन करू",
+  "login.code.back": "दोसर खाता प्रयोग करू"
 }

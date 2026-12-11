@@ -1,4 +1,4 @@
-import { requireUser } from "@/lib/auth";
+import { require2faForAdmins, requireUser } from "@/lib/auth";
 import { PERMISSION_GROUPS } from "@/lib/permissions";
 import { SettingsForm } from "./SettingsForm";
 import { PageHelp } from "@/components/PageHelp";
@@ -28,6 +28,7 @@ export default async function SettingsPage() {
         emailNotifications={user.emailNotifications}
         role={{ name: user.role.name, color: user.role.color }}
         allowed={allowed}
+        twoFactor={{ show: user.isAdmin || user.totpEnabled, enabled: user.totpEnabled, required: user.isAdmin && (await require2faForAdmins()) }}
       />
     </main>
   );

@@ -723,5 +723,9 @@
   "talk.hint": "ᱠᱩᱞ ᱞᱟᱹᱜᱤᱫ Enter · ᱱᱟᱶᱟ ᱜᱟᱨ ᱞᱟᱹᱜᱤᱫ Shift + Enter",
   "pulse.popup.label": "ᱛᱤᱦᱤᱧᱟᱜ ᱯᱟᱞᱥ",
   "pulse.popup.skip": "ᱛᱤᱦᱤᱧ ᱞᱟᱹᱜᱤᱫ ᱟᱲᱟᱜ ᱢᱮ",
-  "pulse.popup.note": "ᱫᱤᱱ ᱨᱮ ᱢᱤᱫ ᱫᱷᱟᱣ ᱧᱮᱞᱚᱜᱼᱟ, ᱯᱩᱭᱞᱩ ᱫᱷᱟᱣ ᱮᱯ ᱡᱷᱤᱡᱽ ᱠᱟᱛᱮ"
+  "pulse.popup.note": "ᱫᱤᱱ ᱨᱮ ᱢᱤᱫ ᱫᱷᱟᱣ ᱧᱮᱞᱚᱜᱼᱟ, ᱯᱩᱭᱞᱩ ᱫᱷᱟᱣ ᱮᱯ ᱡᱷᱤᱡᱽ ᱠᱟᱛᱮ",
+  "login.code.hint": "ᱵᱟᱨ-ᱫᱷᱟᱯ ᱥᱟᱭᱤᱱ-ᱤᱱ ᱪᱟᱹᱞᱩ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱟᱢᱟᱜ ᱚᱛᱷᱮᱱᱴᱤᱠᱮᱴᱚᱨ ᱮᱯ ᱡᱷᱤᱡᱽ ᱠᱟᱛᱮ Wall of Frames ᱨᱮᱭᱟᱜ 6-ᱮᱞ ᱠᱳᱰ ᱚᱞ ᱢᱮ᱾",
+  "login.code.placeholder": "6-ᱮᱞ ᱠᱳᱰ",
+  "login.code.submit": "ᱡᱟᱸᱪ ᱠᱟᱛᱮ ᱥᱟᱭᱤᱱ ᱤᱱ ᱢᱮ",
+  "login.code.back": "ᱮᱴᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱵᱮᱵᱷᱟᱨ ᱢᱮ"
 }

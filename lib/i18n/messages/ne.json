@@ -723,5 +723,9 @@
   "talk.hint": "पठाउन Enter · नयाँ लाइनका लागि Shift + Enter",
   "pulse.popup.label": "आजको पल्स",
   "pulse.popup.skip": "आजका लागि छोड्नुहोस्",
-  "pulse.popup.note": "दिनमा एक पटक देखिन्छ, तपाईंले पहिलो पटक एप खोल्दा"
+  "pulse.popup.note": "दिनमा एक पटक देखिन्छ, तपाईंले पहिलो पटक एप खोल्दा",
+  "login.code.hint": "दुई-चरण साइन-इन सक्रिय छ। आफ्नो अथेन्टिकेटर एप खोल्नुहोस् र Wall of Frames को 6-अङ्कको कोड लेख्नुहोस्।",
+  "login.code.placeholder": "6-अङ्कको कोड",
+  "login.code.submit": "जाँच गरी साइन इन गर्नुहोस्",
+  "login.code.back": "अर्को खाता प्रयोग गर्नुहोस्"
 }
