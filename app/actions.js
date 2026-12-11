@@ -24,6 +24,7 @@ import { getGivenThisMonth, getPoints, getSettings } from "@/lib/queries";
 import { isPermission, SUPER_ADMIN_ONLY } from "@/lib/permissions";
 import { isLocale } from "@/lib/i18n/locales";
 import { QUESTION_TYPES, isOpen, istToday, periodFor } from "@/lib/pulse";
+import { popupLastDay } from "@/lib/pulse-schedule";
 import { grantWelcome, runDailyAutoPoints } from "@/lib/autopoints";
 import { attachImages, attachMemoryImage, MAX_PER_POST, removeImagesFor, removeUpload, saveUpload } from "@/lib/uploads";
 
@@ -396,6 +397,8 @@ const surveySchema = z
     intro: z.string().trim().max(300).default(""),
     anonymous: z.boolean().default(true),
     frequency: z.enum(["once", "daily", "weekly"]),
+    popup: z.boolean().default(false),
+    skipWeekends: z.boolean().default(true),
     startsOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a start date."),
     endsOn: z
       .string()
@@ -404,7 +407,12 @@ const surveySchema = z
       .or(z.literal("")),
     questions: z.array(questionSchema).min(1, "Add at least one question.").max(12, "Keep it to 12 questions or fewer."),
   })
-  .refine((d) => !d.endsOn || d.endsOn >= d.startsOn, { message: "The end date is before the start date." });
+  .refine((d) => !d.endsOn || d.endsOn >= d.startsOn, { message: "The end date is before the start date." })
+  .refine((d) => !d.popup || d.frequency === "daily", { message: "Pop-up surveys run daily." })
+  .refine((d) => !d.popup || d.endsOn, { message: "Pick an end date. A pop-up survey runs for at most 1 month." })
+  .refine((d) => !d.popup || !d.endsOn || d.endsOn <= popupLastDay(d.startsOn), {
+    message: "A pop-up survey can run for at most 1 month. Pick an earlier end date.",
+  });
 
 // Choice questions keep their options; stars and 0–10 keep HR's two end labels (low, high).
 const optionsFor = (q) =>
@@ -425,6 +433,8 @@ export async function saveSurvey(input) {
       intro: d.intro,
       anonymous: d.anonymous,
       frequency: d.frequency,
+      popup: d.popup,
+      skipWeekends: d.skipWeekends,
       startsOn: d.startsOn,
       endsOn: d.endsOn || null,
       createdBy: actor.id,
@@ -496,6 +506,8 @@ export async function updateSurvey(id, input) {
         intro: d.intro,
         anonymous: d.anonymous,
         frequency: d.frequency,
+        popup: d.popup,
+        skipWeekends: d.skipWeekends,
         startsOn: d.startsOn,
         endsOn: d.endsOn || null,
       })
@@ -563,6 +575,17 @@ export async function deleteSurvey(id) {
     await db.delete(s.surveys).where(eq(s.surveys.id, sv.id));
     await audit(actor.id, "Deleted pulse survey", sv.title);
     revalidatePath("/", "layout");
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+// The daily pop-up has been shown to this person today: don't show it again until tomorrow.
+export async function markPopupSeen() {
+  try {
+    const user = await me();
+    await db.insert(s.pulsePopupSeen).values({ userId: user.id, day: istToday() }).onConflictDoNothing();
     return { ok: true };
   } catch (e) {
     return fail(e);

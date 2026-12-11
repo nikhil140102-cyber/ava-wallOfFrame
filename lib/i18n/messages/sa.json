@@ -720,5 +720,8 @@
   "talk.placeholder": "विचारं वदतु प्रश्नं वा पृच्छतु…",
   "talk.placeholderAnon": "मनसि यत् अस्ति तत् वदतु, अनामिकतया…",
   "talk.send": "प्रेष्यताम्",
-  "talk.hint": "प्रेषणाय Enter · नवपङ्क्त्यै Shift + Enter"
+  "talk.hint": "प्रेषणाय Enter · नवपङ्क्त्यै Shift + Enter",
+  "pulse.popup.label": "अद्यतनं स्पन्दनम्",
+  "pulse.popup.skip": "अद्य त्यजतु",
+  "pulse.popup.note": "दिने एकवारं दृश्यते, यदा प्रथमवारम् एप् उद्घाटयति"
 }

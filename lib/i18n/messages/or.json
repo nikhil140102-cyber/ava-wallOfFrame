@@ -720,5 +720,8 @@
   "talk.placeholder": "ଏକ ଚିନ୍ତା ସେୟାର କରନ୍ତୁ କିମ୍ବା ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ…",
   "talk.placeholderAnon": "ମନ କଥା କୁହନ୍ତୁ, ଅଜ୍ଞାତ ଭାବେ…",
   "talk.send": "ପଠାନ୍ତୁ",
-  "talk.hint": "ପଠାଇବାକୁ Enter · ନୂଆ ଧାଡ଼ି ପାଇଁ Shift + Enter"
+  "talk.hint": "ପଠାଇବାକୁ Enter · ନୂଆ ଧାଡ଼ି ପାଇଁ Shift + Enter",
+  "pulse.popup.label": "ଆଜିର ପଲ୍ସ",
+  "pulse.popup.skip": "ଆଜି ପାଇଁ ଛାଡନ୍ତୁ",
+  "pulse.popup.note": "ଦିନରେ ଥରେ ଦେଖାଯାଏ, ଆପଣ ପ୍ରଥମ ଥର ଆପ୍ ଖୋଲିଲେ"
 }

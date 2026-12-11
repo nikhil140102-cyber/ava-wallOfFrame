@@ -720,5 +720,8 @@
   "talk.placeholder": "کانٛہہ خیال شیئر کٔرِو یا سوال پرٛژھِو…",
   "talk.placeholderAnon": "دِلُک کتھ وَنِو، گُمنام…",
   "talk.send": "سوزِو",
-  "talk.hint": "سوزنہٕ خٲطرٕ Enter · نٔوِ لایِنہِ خٲطرٕ Shift + Enter"
+  "talk.hint": "سوزنہٕ خٲطرٕ Enter · نٔوِ لایِنہِ خٲطرٕ Shift + Enter",
+  "pulse.popup.label": "اَزٕچ پلس",
+  "pulse.popup.skip": "اَزٕچہِ خٲطرٕ ترٲوِو",
+  "pulse.popup.note": "دۄہس منٛز اکہِ لٹہِ، ییلہِ توٚہۍ گۄڈنِچ لٹہِ ایپ کھولِو"
 }

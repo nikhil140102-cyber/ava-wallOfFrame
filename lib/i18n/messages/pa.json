@@ -720,5 +720,8 @@
   "talk.placeholder": "ਕੋਈ ਵਿਚਾਰ ਸਾਂਝਾ ਕਰੋ ਜਾਂ ਸਵਾਲ ਪੁੱਛੋ…",
   "talk.placeholderAnon": "ਦਿਲ ਦੀ ਗੱਲ ਕਹੋ, ਗੁਮਨਾਮ…",
   "talk.send": "ਭੇਜੋ",
-  "talk.hint": "ਭੇਜਣ ਲਈ Enter · ਨਵੀਂ ਲਾਈਨ ਲਈ Shift + Enter"
+  "talk.hint": "ਭੇਜਣ ਲਈ Enter · ਨਵੀਂ ਲਾਈਨ ਲਈ Shift + Enter",
+  "pulse.popup.label": "ਅੱਜ ਦੀ ਪਲਸ",
+  "pulse.popup.skip": "ਅੱਜ ਲਈ ਛੱਡੋ",
+  "pulse.popup.note": "ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ ਦਿਖਦਾ ਹੈ, ਜਦੋਂ ਤੁਸੀਂ ਪਹਿਲੀ ਵਾਰ ਐਪ ਖੋਲ੍ਹਦੇ ਹੋ"
 }

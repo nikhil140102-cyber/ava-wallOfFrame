@@ -720,5 +720,8 @@
   "talk.placeholder": "کوئی خیال شیئر کریں یا سوال پوچھیں…",
   "talk.placeholderAnon": "دل کی بات کہیں، گمنام طور پر…",
   "talk.send": "بھیجیں",
-  "talk.hint": "بھیجنے کے لیے Enter · نئی لائن کے لیے Shift + Enter"
+  "talk.hint": "بھیجنے کے لیے Enter · نئی لائن کے لیے Shift + Enter",
+  "pulse.popup.label": "آج کی پلس",
+  "pulse.popup.skip": "آج کے لیے چھوڑ دیں",
+  "pulse.popup.note": "دن میں ایک بار دکھتا ہے، جب آپ پہلی بار ایپ کھولتے ہیں"
 }

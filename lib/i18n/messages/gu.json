@@ -720,5 +720,8 @@
   "talk.placeholder": "કોઈ વિચાર શેર કરો અથવા પ્રશ્ન પૂછો…",
   "talk.placeholderAnon": "મનની વાત કહો, અનામી રીતે…",
   "talk.send": "મોકલો",
-  "talk.hint": "મોકલવા માટે Enter · નવી લાઇન માટે Shift + Enter"
+  "talk.hint": "મોકલવા માટે Enter · નવી લાઇન માટે Shift + Enter",
+  "pulse.popup.label": "આજની પલ્સ",
+  "pulse.popup.skip": "આજ માટે છોડો",
+  "pulse.popup.note": "દિવસમાં એક વાર દેખાય છે, જ્યારે તમે પહેલી વાર ઍપ ખોલો"
 }

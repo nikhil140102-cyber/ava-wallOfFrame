@@ -720,5 +720,8 @@
   "talk.placeholder": "कोनो विचार साझा करू वा प्रश्न पूछू…",
   "talk.placeholderAnon": "मनक बात कहू, गुमनाम रूपसँ…",
   "talk.send": "पठाउ",
-  "talk.hint": "पठेबाक लेल Enter · नव पाँतीक लेल Shift + Enter"
+  "talk.hint": "पठेबाक लेल Enter · नव पाँतीक लेल Shift + Enter",
+  "pulse.popup.label": "आजुक पल्स",
+  "pulse.popup.skip": "आजुक लेल छोड़ू",
+  "pulse.popup.note": "दिन मे एक बेर देखाइत अछि, जखन अहाँ पहिल बेर ऐप खोलैत छी"
 }

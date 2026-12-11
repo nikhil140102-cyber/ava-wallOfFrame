@@ -720,5 +720,8 @@
   "talk.placeholder": "ꯋꯥꯈꯜ ꯑꯃ ꯁꯔꯨꯛ ꯌꯥꯅꯕꯤꯌꯨ ꯅꯠꯠꯔꯒ ꯋꯥꯍꯪ ꯍꯪꯕꯤꯌꯨ…",
   "talk.placeholderAnon": "ꯊꯝꯃꯣꯌꯗ ꯂꯩꯕꯗꯨ ꯍꯥꯌꯕꯤꯌꯨ, ꯃꯤꯡ ꯌꯥꯎꯗꯅ…",
   "talk.send": "ꯊꯥꯕ",
-  "talk.hint": "ꯊꯥꯅꯕ Enter · ꯂꯥꯏꯟ ꯑꯅꯧꯕꯒꯤꯗꯃꯛ Shift + Enter"
+  "talk.hint": "ꯊꯥꯅꯕ Enter · ꯂꯥꯏꯟ ꯑꯅꯧꯕꯒꯤꯗꯃꯛ Shift + Enter",
+  "pulse.popup.label": "ꯉꯁꯤꯒꯤ ꯄꯜꯁ",
+  "pulse.popup.skip": "ꯉꯁꯤꯒꯤꯗꯃꯛ ꯊꯥꯗꯣꯛꯎ",
+  "pulse.popup.note": "ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯗ ꯑꯃꯨꯛ, ꯑꯍꯥꯅꯕ ꯑꯦꯞ ꯍꯥꯡꯗꯣꯛꯄ ꯃꯇꯃꯗ ꯎꯠꯂꯤ"
 }

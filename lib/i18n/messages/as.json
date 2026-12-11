@@ -720,5 +720,8 @@
   "talk.placeholder": "এটা চিন্তা ভাগ-বতৰা কৰক বা প্ৰশ্ন সোধক…",
   "talk.placeholderAnon": "মনৰ কথা কওক, বেনামীকৈ…",
   "talk.send": "পঠিয়াওক",
-  "talk.hint": "পঠিয়াবলৈ Enter · নতুন শাৰীৰ বাবে Shift + Enter"
+  "talk.hint": "পঠিয়াবলৈ Enter · নতুন শাৰীৰ বাবে Shift + Enter",
+  "pulse.popup.label": "আজিৰ পাল্‌ছ",
+  "pulse.popup.skip": "আজিৰ বাবে এৰি দিয়ক",
+  "pulse.popup.note": "দিনে এবাৰ দেখুৱায়, এপ প্ৰথমবাৰ খোলোঁতে"
 }

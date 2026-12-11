@@ -12,6 +12,7 @@ import { Icon } from "../Icon";
 import { ThemeToggle } from "../ThemeToggle";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { useI18n } from "@/components/I18nProvider";
+import { PulsePopup } from "../PulsePopup";
 
 function UrlSignals() {
   const params = useSearchParams();
@@ -58,6 +59,7 @@ function Frame({ children }) {
       <CommandPalette />
       <RecognizeSheet />
       <ShortcutsSheet />
+      <PulsePopup />
       <Suspense>
         <UrlSignals />
       </Suspense>

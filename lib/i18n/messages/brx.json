@@ -720,5 +720,8 @@
   "talk.placeholder": "मोनसे सावगारि रान एबा सोंथि सों…",
   "talk.placeholderAnon": "मोनाव जायखौ दं बुं, मुं गैयै…",
   "talk.send": "हर",
-  "talk.hint": "हरनो Enter · गोदान सारिनि थाखाय Shift + Enter"
+  "talk.hint": "हरनो Enter · गोदान सारिनि थाखाय Shift + Enter",
+  "pulse.popup.label": "दिनैनि पाल्स",
+  "pulse.popup.skip": "दिनैनि थाखाय बाद हो",
+  "pulse.popup.note": "सानसेयाव मोनसेबार नुथाङो, एप गिबि खेव खोलायनाय समाव"
 }

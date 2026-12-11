@@ -369,9 +369,25 @@ export const surveys = sqliteTable("surveys", {
   startsOn: text("starts_on").notNull(),
   endsOn: text("ends_on"),
   active: integer("active", { mode: "boolean" }).notNull().default(true),
+  /** Daily pop-up: shows by itself the first time each person opens the app that day (max 1 month). */
+  popup: integer("popup", { mode: "boolean" }).notNull().default(false),
+  /** Pop-up surveys only: no pop-up on Saturday and Sunday. */
+  skipWeekends: integer("skip_weekends", { mode: "boolean" }).notNull().default(true),
   createdBy: text("created_by").references(() => users.id),
   createdAt: createdAt(),
 });
+
+/** Who has already seen today's pop-up survey, so it shows only once per person per day. */
+export const pulsePopupSeen = sqliteTable(
+  "pulse_popup_seen",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    day: text("day").notNull(), // "YYYY-MM-DD", India time
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.day] })]
+);
 
 export const surveyQuestions = sqliteTable("survey_questions", {
   id: id(),

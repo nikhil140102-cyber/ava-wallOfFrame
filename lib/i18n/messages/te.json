@@ -720,5 +720,8 @@
   "talk.placeholder": "ఒక ఆలోచన పంచుకోండి లేదా ప్రశ్న అడగండి…",
   "talk.placeholderAnon": "మనసులో ఉన్నది చెప్పండి, అనామకంగా…",
   "talk.send": "పంపండి",
-  "talk.hint": "పంపడానికి Enter · కొత్త లైన్ కోసం Shift + Enter"
+  "talk.hint": "పంపడానికి Enter · కొత్త లైన్ కోసం Shift + Enter",
+  "pulse.popup.label": "నేటి పల్స్",
+  "pulse.popup.skip": "ఈ రోజుకు దాటవేయండి",
+  "pulse.popup.note": "రోజుకు ఒకసారి, మీరు మొదటిసారి యాప్ తెరిచినప్పుడు కనిపిస్తుంది"
 }

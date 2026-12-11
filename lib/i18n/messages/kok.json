@@ -720,5 +720,8 @@
   "talk.placeholder": "विचार शेअर करात वा प्रस्न विचारात…",
   "talk.placeholderAnon": "मनांतलें उलयात, अनामीकपणान…",
   "talk.send": "धाडात",
-  "talk.hint": "धाडपाक Enter · नव्या ओळीक Shift + Enter"
+  "talk.hint": "धाडपाक Enter · नव्या ओळीक Shift + Enter",
+  "pulse.popup.label": "आयची पल्स",
+  "pulse.popup.skip": "आयज खातीर सोडात",
+  "pulse.popup.note": "दिसाक एक फावट दिसता, तुमी पयले फावट ॲप उगडटात तेन्ना"
 }

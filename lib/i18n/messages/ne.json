@@ -720,5 +720,8 @@
   "talk.placeholder": "विचार साझा गर्नुहोस् वा प्रश्न सोध्नुहोस्…",
   "talk.placeholderAnon": "मनको कुरा भन्नुहोस्, गुमनाम रूपमा…",
   "talk.send": "पठाउनुहोस्",
-  "talk.hint": "पठाउन Enter · नयाँ लाइनका लागि Shift + Enter"
+  "talk.hint": "पठाउन Enter · नयाँ लाइनका लागि Shift + Enter",
+  "pulse.popup.label": "आजको पल्स",
+  "pulse.popup.skip": "आजका लागि छोड्नुहोस्",
+  "pulse.popup.note": "दिनमा एक पटक देखिन्छ, तपाईंले पहिलो पटक एप खोल्दा"
 }

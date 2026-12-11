@@ -720,5 +720,8 @@
   "talk.placeholder": "ஒரு எண்ணத்தைப் பகிருங்கள் அல்லது கேள்வி கேளுங்கள்…",
   "talk.placeholderAnon": "மனதில் உள்ளதைச் சொல்லுங்கள், அநாமதேயமாக…",
   "talk.send": "அனுப்பு",
-  "talk.hint": "அனுப்ப Enter · புதிய வரிக்கு Shift + Enter"
+  "talk.hint": "அனுப்ப Enter · புதிய வரிக்கு Shift + Enter",
+  "pulse.popup.label": "இன்றைய பல்ஸ்",
+  "pulse.popup.skip": "இன்றைக்குத் தவிர்",
+  "pulse.popup.note": "நாளுக்கு ஒருமுறை, முதல் முறை ஆப்பைத் திறக்கும்போது காட்டும்"
 }

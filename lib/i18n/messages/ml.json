@@ -720,5 +720,8 @@
   "talk.placeholder": "ഒരു ചിന്ത പങ്കിടുക അല്ലെങ്കിൽ ചോദ്യം ചോദിക്കുക…",
   "talk.placeholderAnon": "മനസ്സിലുള്ളത് പറയൂ, അജ്ഞാതമായി…",
   "talk.send": "അയയ്ക്കുക",
-  "talk.hint": "അയയ്ക്കാൻ Enter · പുതിയ വരിക്ക് Shift + Enter"
+  "talk.hint": "അയയ്ക്കാൻ Enter · പുതിയ വരിക്ക് Shift + Enter",
+  "pulse.popup.label": "ഇന്നത്തെ പൾസ്",
+  "pulse.popup.skip": "ഇന്നത്തേക്ക് ഒഴിവാക്കുക",
+  "pulse.popup.note": "ദിവസം ഒരിക്കൽ, ആദ്യമായി ആപ്പ് തുറക്കുമ്പോൾ കാണിക്കും"
 }

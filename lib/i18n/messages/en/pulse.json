@@ -30,5 +30,8 @@
   "allDoneHint": "There's no survey waiting for you right now. HR will let you know when the next one opens.",
   "backHome": "Back to Home",
   "homeLabel": "Pulse check",
-  "answerNow": "Answer now"
+  "answerNow": "Answer now",
+  "popup.label": "Today's pulse",
+  "popup.skip": "Skip for today",
+  "popup.note": "Shows once a day, the first time you open the app"
 }

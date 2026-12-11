@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { useApp } from "@/components/shell/AppContext";
 import { PulseQuestion } from "@/components/PulseQuestion";
+import { popupCalendar, popupCandidates, popupLastDay } from "@/lib/pulse-schedule";
 import { deleteSurvey, saveSurvey, setSurveyActive, updateSurvey } from "@/app/actions";
 
 export const TYPES = [
@@ -103,13 +104,56 @@ const TEMPLATES = (company) => [
 
 const blankQ = (type = "mood") => ({ type, prompt: "", options: type === "choice" || type === "multi" ? ["", ""] : [], required: true });
 
-function Builder({ today, company, onSaved, editing, onCancel }) {
+// Which survey pops up on which day, for the range HR is planning (this survey + other pop-ups).
+function PopupCalendar({ surveys, draft, editingId }) {
+  const others = surveys.filter((x) => x.popup && x.id !== editingId);
+  const me = { ...draft, id: editingId ?? "__draft", popup: true, active: true, order: editingId ? (surveys.find((x) => x.id === editingId)?.order ?? 0) : Number.MAX_SAFE_INTEGER };
+  if (!me.startsOn || !me.endsOn || me.endsOn < me.startsOn) return null;
+  const all = [...others, me];
+  const from = addDays(me.startsOn, -((new Date(`${me.startsOn}T00:00:00Z`).getUTCDay() + 6) % 7)); // back to Monday
+  const days = popupCalendar(all, from, me.endsOn);
+  while (days.length % 7) days.push({ day: addDays(days[days.length - 1].day, 1), survey: null, pad: true });
+  const palette = ["pc-a", "pc-b", "pc-c", "pc-d", "pc-e"];
+  const colorOf = new Map(popupCandidates(all.map((x) => ({ ...x, startsOn: "0000-00-00", endsOn: null, skipWeekends: false })), "2026-01-07").map((x, i) => [x.id, palette[i % palette.length]]));
+  const label = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
+  return (
+    <div>
+      <span className="field-label">Which survey pops up on which day</span>
+      <div className="pc-cal">
+        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
+          <div key={d} className="pc-dow">
+            {d}
+          </div>
+        ))}
+        {days.map(({ day, survey, pad }) => {
+          const outside = pad || day < me.startsOn || day > me.endsOn;
+          const mine = survey?.id === me.id;
+          return (
+            <div key={day} className={`pc-cell ${outside ? "pc-out" : survey ? colorOf.get(survey.id) : "pc-none"}${mine ? " pc-mine" : ""}`}>
+              <i>{label(day)}</i>
+              {!outside && (survey ? <span dir="auto">{mine ? draft.title || "This survey" : survey.title}</span> : <span>No pop-up</span>)}
+            </div>
+          );
+        })}
+      </div>
+      {others.length > 0 && (
+        <p className="caption" style={{ marginTop: 6 }}>
+          Pop-up surveys running at the same time take turns, one per day. Outlined days show this survey.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Builder({ today, company, onSaved, editing, onCancel, surveys = [] }) {
   const { toast } = useApp();
   const empty = {
     title: "",
     intro: "",
     frequency: "weekly",
     anonymous: true,
+    popup: false,
+    skipWeekends: true,
     startsOn: today,
     endsOn: addDays(today, 56),
     questions: [blankQ()],
@@ -212,6 +256,47 @@ function Builder({ today, company, onSaved, editing, onCancel }) {
           />
         </label>
 
+        <div className="group" style={{ margin: 0 }}>
+          <div className="group-item">
+            <span style={{ flex: 1 }}>
+              <b>Show as a daily pop-up when people open the app</b>
+              <span className="caption" style={{ display: "block" }}>
+                Pops up by itself the first time each person opens the app that day, once per day. If they skip it, it
+                waits until tomorrow. Runs for at most 1 month.
+              </span>
+            </span>
+            <button
+              className="switch"
+              role="switch"
+              aria-checked={Boolean(f.popup)}
+              aria-label="Show as a daily pop-up"
+              disabled={locked && f.frequency !== "daily"}
+              onClick={() => {
+                const popup = !f.popup;
+                const last = popupLastDay(f.startsOn);
+                setF({ ...f, popup, frequency: popup ? "daily" : f.frequency, endsOn: popup && (!f.endsOn || f.endsOn > last) ? last : f.endsOn });
+              }}
+            />
+          </div>
+          {f.popup && (
+            <div className="group-item">
+              <span style={{ flex: 1 }}>
+                Skip weekends
+                <span className="caption" style={{ display: "block" }}>
+                  No pop-up on Saturday and Sunday.
+                </span>
+              </span>
+              <button
+                className="switch"
+                role="switch"
+                aria-checked={f.skipWeekends}
+                aria-label="Skip weekends"
+                onClick={() => setF({ ...f, skipWeekends: !f.skipWeekends })}
+              />
+            </div>
+          )}
+        </div>
+
         <div className="pulse-sched">
           <div style={{ display: "grid", gap: 6 }}>
             <span className="field-label">How often</span>
@@ -223,7 +308,7 @@ function Builder({ today, company, onSaved, editing, onCancel }) {
                   role="radio"
                   aria-selected={f.frequency === k}
                   aria-checked={f.frequency === k}
-                  disabled={locked && f.frequency !== k}
+                  disabled={(locked || f.popup) && f.frequency !== k}
                   onClick={() => setF({ ...f, frequency: k })}
                 >
                   {v}
@@ -238,25 +323,36 @@ function Builder({ today, company, onSaved, editing, onCancel }) {
               className="field"
               min={editing ? undefined : today}
               value={f.startsOn}
-              onChange={(e) => setF({ ...f, startsOn: e.target.value })}
+              onChange={(e) => {
+                const startsOn = e.target.value;
+                const last = startsOn ? popupLastDay(startsOn) : null;
+                setF({ ...f, startsOn, endsOn: f.popup && last && (!f.endsOn || f.endsOn > last) ? last : f.endsOn });
+              }}
             />
           </label>
           <label style={{ display: "grid", gap: 6 }}>
-            <span className="field-label">Ends (optional)</span>
+            <span className="field-label">{f.popup ? "Ends (max 1 month)" : "Ends (optional)"}</span>
             <input
               type="date"
               className="field"
               min={f.startsOn}
+              max={f.popup && f.startsOn ? popupLastDay(f.startsOn) : undefined}
+              required={f.popup}
               value={f.endsOn ?? ""}
               onChange={(e) => setF({ ...f, endsOn: e.target.value })}
             />
+            {f.popup && f.startsOn && <span className="caption">Latest: {popupLastDay(f.startsOn)}</span>}
           </label>
         </div>
         <p className="caption" style={{ marginTop: -8 }}>
           {f.frequency === "once" && "Everyone can answer once while it's open."}
-          {f.frequency === "daily" && "Everyone can answer once a day, every day it's open. Results are grouped by day."}
+          {f.frequency === "daily" &&
+            (f.popup
+              ? "Pops up once a day for everyone. Results are grouped by day."
+              : "Everyone can answer once a day, every day it's open. Results are grouped by day.")}
           {f.frequency === "weekly" && "Everyone can answer once a week (Monday–Sunday). Results are grouped by week."}
         </p>
+        {f.popup && <PopupCalendar surveys={surveys} draft={f} editingId={editing?.id} />}
 
         <div className="group" style={{ margin: 0 }}>
           <div className="group-item">
@@ -484,6 +580,7 @@ export function PulseAdmin({ surveys, today, company }) {
                   <span className="row" style={{ gap: 8, flexWrap: "wrap" }}>
                     <b dir="auto">{sv.title}</b>
                     <span className={`tag ${cls}`}>{label}</span>
+                    {sv.popup && <span className="tag tag-accent">Daily pop-up</span>}
                     {sv.anonymous && <span className="tag">Anonymous</span>}
                   </span>
                   <span className="caption" style={{ display: "block", marginTop: 2 }}>
@@ -528,6 +625,7 @@ export function PulseAdmin({ surveys, today, company }) {
       </section>
 
       <Builder
+        surveys={surveys}
         today={today}
         company={company}
         editing={editing}

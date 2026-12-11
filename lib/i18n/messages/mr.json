@@ -720,5 +720,8 @@
   "talk.placeholder": "विचार शेअर करा किंवा प्रश्न विचारा…",
   "talk.placeholderAnon": "मनातले बोला, निनावीपणे…",
   "talk.send": "पाठवा",
-  "talk.hint": "पाठवण्यासाठी Enter · नवीन ओळीसाठी Shift + Enter"
+  "talk.hint": "पाठवण्यासाठी Enter · नवीन ओळीसाठी Shift + Enter",
+  "pulse.popup.label": "आजची पल्स",
+  "pulse.popup.skip": "आजसाठी वगळा",
+  "pulse.popup.note": "दिवसातून एकदा दिसते, तुम्ही पहिल्यांदा ॲप उघडता तेव्हा"
 }

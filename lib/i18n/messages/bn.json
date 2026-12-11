@@ -720,5 +720,8 @@
   "talk.placeholder": "একটি ভাবনা শেয়ার করুন বা প্রশ্ন করুন…",
   "talk.placeholderAnon": "মনের কথা বলুন, বেনামে…",
   "talk.send": "পাঠান",
-  "talk.hint": "পাঠাতে Enter · নতুন লাইনের জন্য Shift + Enter"
+  "talk.hint": "পাঠাতে Enter · নতুন লাইনের জন্য Shift + Enter",
+  "pulse.popup.label": "আজকের পালস",
+  "pulse.popup.skip": "আজকের মতো এড়িয়ে যান",
+  "pulse.popup.note": "দিনে একবার দেখায়, অ্যাপ প্রথম খোলার সময়"
 }

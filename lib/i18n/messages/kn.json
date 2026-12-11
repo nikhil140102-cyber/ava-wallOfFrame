@@ -720,5 +720,8 @@
   "talk.placeholder": "ಒಂದು ಆಲೋಚನೆ ಹಂಚಿಕೊಳ್ಳಿ ಅಥವಾ ಪ್ರಶ್ನೆ ಕೇಳಿ…",
   "talk.placeholderAnon": "ಮನಸ್ಸಿನ ಮಾತು ಹೇಳಿ, ಅನಾಮಧೇಯವಾಗಿ…",
   "talk.send": "ಕಳುಹಿಸಿ",
-  "talk.hint": "ಕಳುಹಿಸಲು Enter · ಹೊಸ ಸಾಲಿಗೆ Shift + Enter"
+  "talk.hint": "ಕಳುಹಿಸಲು Enter · ಹೊಸ ಸಾಲಿಗೆ Shift + Enter",
+  "pulse.popup.label": "ಇಂದಿನ ಪಲ್ಸ್",
+  "pulse.popup.skip": "ಇಂದಿಗೆ ಬಿಟ್ಟುಬಿಡಿ",
+  "pulse.popup.note": "ದಿನಕ್ಕೆ ಒಮ್ಮೆ, ನೀವು ಮೊದಲ ಬಾರಿ ಆ್ಯಪ್ ತೆರೆದಾಗ ಕಾಣಿಸುತ್ತದೆ"
 }

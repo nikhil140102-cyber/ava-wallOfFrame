@@ -720,5 +720,8 @@
   "talk.placeholder": "को ख़याल शेयर करियो या सवाल पुछो…",
   "talk.placeholderAnon": "दिल जी ॻाल्हि चओ, गुमनाम…",
   "talk.send": "मोकलियो",
-  "talk.hint": "मोकलण लाइ Enter · नईं लाइन लाइ Shift + Enter"
+  "talk.hint": "मोकलण लाइ Enter · नईं लाइन लाइ Shift + Enter",
+  "pulse.popup.label": "अॼ जी पल्स",
+  "pulse.popup.skip": "अॼ लाइ छॾियो",
+  "pulse.popup.note": "ॾींहं में हिकु भेरो ॾिसबो आहे, जॾहिं तव्हां पहिरियों भेरो ऐप खोलियो"
 }

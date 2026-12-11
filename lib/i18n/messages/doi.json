@@ -720,5 +720,8 @@
   "talk.placeholder": "कोई विचार सांझा करो जां सवाल पुच्छो…",
   "talk.placeholderAnon": "मनै दी गल्ल आखो, गुमनाम…",
   "talk.send": "भेजो",
-  "talk.hint": "भेजने आस्तै Enter · नमीं लाइन आस्तै Shift + Enter"
+  "talk.hint": "भेजने आस्तै Enter · नमीं लाइन आस्तै Shift + Enter",
+  "pulse.popup.label": "अज्जै दी पल्स",
+  "pulse.popup.skip": "अज्जै आस्तै छोड़ो",
+  "pulse.popup.note": "दिनै च इक बारी दिक्खदा ऐ, जदूं तुस पैह्ली बारी ऐप खोह्लदे ओ"
 }

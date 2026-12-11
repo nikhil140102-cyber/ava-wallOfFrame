@@ -14,7 +14,7 @@ import {
 import { AppShell } from "@/components/shell/AppShell";
 import { runDailyAutoPoints } from "@/lib/autopoints";
 import { sendMemoryReminders } from "@/lib/memories";
-import { openSurveysFor } from "@/lib/pulse";
+import { openSurveysFor, popupSurveyFor } from "@/lib/pulse";
 
 export const dynamic = "force-dynamic";
 
@@ -43,6 +43,8 @@ export default async function AppLayout({ children }) {
     getActiveAnnouncements(),
     openSurveysFor(user.id),
   ]);
+  // Daily pop-up survey: shown once, the first time this person opens the app today.
+  const popup = await popupSurveyFor(user.id, openSurveys);
   const pts = points.get(user.id);
   const lvl = levelFor(pts.lifetime, levels);
 
@@ -99,6 +101,7 @@ export default async function AppLayout({ children }) {
     badges,
     announcements,
     openSurveys: openSurveys.length,
+    popup,
   };
 
   return <AppShell data={data}>{children}</AppShell>;

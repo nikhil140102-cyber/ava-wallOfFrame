@@ -24,6 +24,7 @@ const uid = () => crypto.randomUUID();
 async function main() {
   // Clear in dependency order so the seed can be re-run.
   for (const t of [
+    s.pulsePopupSeen,
     s.surveyAnswers,
     s.surveyResponses,
     s.surveyQuestions,
@@ -905,6 +906,43 @@ async function main() {
     return dt.toISOString().slice(0, 10);
   };
   const today = istDay(Date.now());
+  // Daily pop-up surveys (one month): they take turns, one pops up each day when people open the app.
+  const popMood = uid();
+  const popHelp = uid();
+  await db.insert(s.surveys).values([
+    {
+      id: popMood,
+      title: "Daily mood check",
+      intro: "Two quick questions before you start your day.",
+      anonymous: true,
+      frequency: "daily",
+      popup: true,
+      skipWeekends: false,
+      startsOn: istDay(Date.now()),
+      endsOn: istDay(Date.now() + 29 * DAY),
+      createdBy: u["priya"],
+      createdAt: ago(0, 2),
+    },
+    {
+      id: popHelp,
+      title: "Team help",
+      intro: "One question for today.",
+      anonymous: true,
+      frequency: "daily",
+      popup: true,
+      skipWeekends: true,
+      startsOn: istDay(Date.now()),
+      endsOn: istDay(Date.now() + 29 * DAY),
+      createdBy: u["priya"],
+      createdAt: ago(0, 1),
+    },
+  ]);
+  await db.insert(s.surveyQuestions).values([
+    { surveyId: popMood, position: 0, type: "mood", prompt: "How are you feeling about work today?" },
+    { surveyId: popMood, position: 1, type: "scale", prompt: "How clear are your priorities for today?", options: ["Not clear", "Very clear"] },
+    { surveyId: popHelp, position: 0, type: "yesno", prompt: "Did you get the help you needed from your team this week?" },
+  ]);
+
   const weekly = uid();
   await db.insert(s.surveys).values({
     id: weekly,
