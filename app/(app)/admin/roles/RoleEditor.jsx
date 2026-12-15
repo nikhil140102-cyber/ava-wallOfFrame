@@ -248,6 +248,27 @@ export function RoleEditor({ roles, groups, myRoleId }) {
               })}
 
               <section className="group-block" style={{ marginTop: 22 }}>
+                <div className="section-label">Security</div>
+                <div className="group">
+                  <div className="group-item">
+                    <span style={{ flex: 1 }}>
+                      <span style={{ display: "block", fontSize: 15 }}>Require two-step sign-in</span>
+                      <span className="caption">
+                        Everyone with this role must set up an authenticator app, whatever else this role can do.
+                      </span>
+                    </span>
+                    <button
+                      className="switch"
+                      role="switch"
+                      aria-checked={role.requiresTwoFactor}
+                      aria-label="Require two-step sign-in"
+                      onClick={() => saveMeta({ requiresTwoFactor: !role.requiresTwoFactor })}
+                    />
+                  </div>
+                </div>
+              </section>
+
+              <section className="group-block" style={{ marginTop: 22 }}>
                 <div className="section-label">
                   {role.members.length} {role.members.length === 1 ? "Person" : "People"}
                 </div>

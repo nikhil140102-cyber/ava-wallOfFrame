@@ -7,7 +7,7 @@ import { and, eq, gte, inArray, lt, sql } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { db, schema as s } from "@/db";
-import { assertPermission, getCurrentUser, require2faForAdmins } from "@/lib/auth";
+import { assertPermission, getCurrentUser } from "@/lib/auth";
 import { createSession, destroySession } from "@/lib/session";
 import { MFA_COOKIE, mfaCookieOptions, signMfaTicket, verifyMfaTicket } from "@/lib/session-token";
 import { newTotpSecret, openSecret, otpauthUrl, sealSecret, verifyTotp } from "@/lib/totp";
@@ -1168,6 +1168,7 @@ const roleSchema = z.object({
     .refine((ps) => ps.every((p) => isPermission(p)), "Unknown permission.")
     // Some permissions (like Points Rules) belong to the Super Admin alone and are never stored on other roles.
     .transform((ps) => ps.filter((p) => !SUPER_ADMIN_ONLY.includes(p))),
+  requiresTwoFactor: z.boolean().optional().default(false),
 });
 
 export async function createRole(input) {
@@ -1207,6 +1208,9 @@ export async function updateRole(id, input) {
         "Changed permissions",
         `${role.name}: ${[...added.map((p) => `+${p}`), ...removed.map((p) => `−${p}`)].join(", ")}`
       );
+    }
+    if (data.requiresTwoFactor !== undefined && data.requiresTwoFactor !== role.requiresTwoFactor) {
+      await audit(actor.id, data.requiresTwoFactor ? "Required two-step sign-in" : "Made two-step sign-in optional", role.name);
     }
     revalidatePath("/", "layout");
     return { ok: true };
@@ -1823,7 +1827,7 @@ export async function confirmTwoFactor(code) {
 export async function disableTwoFactor(code) {
   try {
     const user = await me();
-    if (user.isAdmin && (await require2faForAdmins())) throw new Error("Admins must keep two-step sign-in on.");
+    if (user.twoFactorRequired) throw new Error("Your role requires two-step sign-in to stay on.");
     const row = await db.select({ secret: s.users.totpSecret }).from(s.users).where(eq(s.users.id, user.id)).get();
     const secret = openSecret(row?.secret);
     if (!secret || !verifyTotp(secret, code)) throw new Error("That code didn't work.");

@@ -25,6 +25,7 @@ export default async function RolesPage() {
         color: r.color,
         isSystem: r.isSystem,
         permissions: r.permissions,
+        requiresTwoFactor: r.requiresTwoFactor,
         members: users.filter((u) => u.roleId === r.id).map((u) => ({ id: u.id, name: u.name })),
       }))}
     />

@@ -24,6 +24,11 @@ export const roles = sqliteTable("roles", {
     .$type()
     .notNull()
     .default(sql`'[]'`),
+  /**
+   * Forces two-step sign-in for everyone in this role, independent of which permissions it holds —
+   * so a role like Manager or Team Lead can be required without granting it any admin powers.
+   */
+  requiresTwoFactor: integer("requires_two_factor", { mode: "boolean" }).notNull().default(false),
   createdAt: createdAt(),
 });
 
