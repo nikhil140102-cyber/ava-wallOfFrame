@@ -18,14 +18,49 @@ export function UserAdmin({ meId, users, roles, depts, assignable, welcomeBonus 
   const [status, setStatus] = useState("active");
   const [inviting, setInviting] = useState(false);
   const [secret, setSecret] = useState(null);
+  const [sortKey, setSortKey] = useState("name");
+  const [sortDir, setSortDir] = useState("asc");
   const roleById = useMemo(() => new Map(roles.map((r) => [r.id, r])), [roles]);
+  const deptById = useMemo(() => new Map(depts.map((d) => [d.id, d])), [depts]);
+  const userById = useMemo(() => new Map(users.map((u) => [u.id, u])), [users]);
 
-  const shown = users.filter(
-    (u) =>
-      (status === "active" ? u.active : !u.active) &&
-      (!roleFilter || u.roleId === roleFilter) &&
-      (!q || `${u.name} ${u.email} ${u.title}`.toLowerCase().includes(q.toLowerCase()))
-  );
+  function sortValue(u, key) {
+    switch (key) {
+      case "role":
+        return roleById.get(u.roleId)?.name ?? "";
+      case "department":
+        return deptById.get(u.departmentId)?.name ?? "";
+      case "manager":
+        return userById.get(u.managerId)?.name ?? "";
+      case "lastSeen":
+        return u.lastSeenAt ?? 0;
+      case "name":
+      default:
+        return u.name ?? "";
+    }
+  }
+
+  function toggleSort(key) {
+    if (key === sortKey) setSortDir((d) => (d === "asc" ? "desc" : "asc"));
+    else {
+      setSortKey(key);
+      setSortDir("asc");
+    }
+  }
+
+  const shown = users
+    .filter(
+      (u) =>
+        (status === "active" ? u.active : !u.active) &&
+        (!roleFilter || u.roleId === roleFilter) &&
+        (!q || `${u.name} ${u.email} ${u.title}`.toLowerCase().includes(q.toLowerCase()))
+    )
+    .sort((a, b) => {
+      const av = sortValue(a, sortKey);
+      const bv = sortValue(b, sortKey);
+      const cmp = typeof av === "number" && typeof bv === "number" ? av - bv : String(av).localeCompare(String(bv), undefined, { sensitivity: "base" });
+      return sortDir === "asc" ? cmp : -cmp;
+    });
 
   async function patch(u, data, label) {
     const r = await updateUser(u.id, data);
@@ -80,11 +115,11 @@ export function UserAdmin({ meId, users, roles, depts, assignable, welcomeBonus 
         <table className="table">
           <thead>
             <tr>
-              <th>Person</th>
-              <th>Role</th>
-              <th>Department</th>
-              <th>Manager</th>
-              <th>Last seen</th>
+              <SortableHeader label="Person" sortKey="name" current={sortKey} dir={sortDir} onSort={toggleSort} />
+              <SortableHeader label="Role" sortKey="role" current={sortKey} dir={sortDir} onSort={toggleSort} />
+              <SortableHeader label="Department" sortKey="department" current={sortKey} dir={sortDir} onSort={toggleSort} />
+              <SortableHeader label="Manager" sortKey="manager" current={sortKey} dir={sortDir} onSort={toggleSort} />
+              <SortableHeader label="Last seen" sortKey="lastSeen" current={sortKey} dir={sortDir} onSort={toggleSort} />
               <th style={{ textAlign: "center" }}>Active</th>
               <th />
             </tr>
@@ -284,6 +319,30 @@ export function UserAdmin({ meId, users, roles, depts, assignable, welcomeBonus 
         </>
       )}
     </main>
+  );
+}
+
+function SortableHeader({ label, sortKey, current, dir, onSort }) {
+  const active = current === sortKey;
+  return (
+    <th
+      aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : "none"}
+      style={{ cursor: "pointer", userSelect: "none" }}
+      onClick={() => onSort(sortKey)}
+    >
+      <span className="row" style={{ gap: 4 }}>
+        {label}
+        <Icon
+          name="chevronDown"
+          size={12}
+          style={{
+            opacity: active ? 1 : 0.3,
+            transform: active && dir === "desc" ? "rotate(180deg)" : undefined,
+            transition: "transform 0.15s var(--ease-out)",
+          }}
+        />
+      </span>
+    </th>
   );
 }
 

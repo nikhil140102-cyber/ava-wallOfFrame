@@ -73,8 +73,16 @@
   --sidebar: 256px;
 }
 
+:root[data-theme="light"] {
+  /* Pin native widgets (select/option popups, scrollbars, form controls) to light
+     even when the OS/browser itself prefers dark — otherwise they ignore our
+     in-app theme toggle and render unreadable (e.g. a black dropdown panel). */
+  color-scheme: light;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --accent: #5b7cff;
     --accent-hover: #7690ff;
     --accent-tint: rgba(91, 124, 255, 0.18);
@@ -106,6 +114,7 @@
   }
 }
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --accent: #5b7cff;
   --accent-hover: #7690ff;
   --accent-tint: rgba(91, 124, 255, 0.18);
