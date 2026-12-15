@@ -3,14 +3,10 @@ import { SESSION_COOKIE, SESSION_RENEW_AFTER, cookieOptions, signSession, verify
 
 const isDev = process.env.NODE_ENV !== "production";
 
-// What the browser may load. A fresh random nonce each request means only the scripts the app
-// itself put on the page can run; anything an attacker managed to inject (stored XSS) has no
-// nonce, so the browser refuses it. ('strict-dynamic' lets the app's own scripts load the rest.)
 function contentSecurityPolicy(nonce) {
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
-    // Next.js and the app still use a few inline styles; styles can't run code, so this is safe.
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
@@ -27,12 +23,7 @@ function contentSecurityPolicy(nonce) {
   ].join("; ");
 }
 
-// Keeps active people signed in: once a sign-in cookie is a day old it's renewed for another 7 days.
-// Someone who doesn't open the app for 7 days is signed out. (Password changes, resets and
-// deactivation still sign people out immediately — that's checked against the database in lib/auth.js.)
 export async function proxy(request) {
-  // One-time nonce for this page's scripts. Next.js reads it from the request header and stamps
-  // it onto every script tag it renders.
   const nonce = btoa(crypto.randomUUID());
   const csp = contentSecurityPolicy(nonce);
   const requestHeaders = new Headers(request.headers);
@@ -41,6 +32,13 @@ export async function proxy(request) {
 
   const res = NextResponse.next({ request: { headers: requestHeaders } });
   res.headers.set("content-security-policy", csp);
+
+  // Sign-in, sign-out and every other server action arrive as POST. They manage the session
+  // cookie themselves (e.g. setting a brand-new one right after a successful sign-in) — if this
+  // middleware also deleted or renewed a cookie on that same request, the two Set-Cookie headers
+  // could reach the browser in an order neither side intended, and the fresh cookie could lose.
+  // Renewing/clearing a stale cookie only matters for normal page loads, so restrict it to GET.
+  if (request.method !== "GET") return res;
 
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   if (!token) return res;
@@ -56,6 +54,5 @@ export async function proxy(request) {
 }
 
 export const config = {
-  // Pages only — not static files, images or the photo API.
   matcher: ["/((?!_next/|api/|favicon|icon|apple-icon|manifest|robots|sitemap|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|woff2?|css|js)$).*)"],
 };
