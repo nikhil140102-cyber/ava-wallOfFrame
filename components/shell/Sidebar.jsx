@@ -2,28 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { ThemeToggle } from "../ThemeToggle";
+import { useEffect } from "react";
 import { Icon } from "../Icon";
-import { Avatar, LevelPill } from "../Avatar";
 import { useApp } from "./AppContext";
-import { logout } from "@/app/actions";
 import { useI18n } from "@/components/I18nProvider";
 import { Logo } from "../Logo";
 
-export function Sidebar({ open, onClose }) {
-  const { data, can, openRecognize, openPalette } = useApp();
-  const { t, fmt } = useI18n();
+export function Sidebar({ open, onClose, collapsed, onToggleCollapsed }) {
+  const { data, can } = useApp();
+  const { t } = useI18n();
   const path = usePathname();
-  const [menu, setMenu] = useState(false);
-  const menuRef = useRef(null);
-
-  useEffect(() => {
-    if (!menu) return;
-    const close = (e) => !menuRef.current?.contains(e.target) && setMenu(false);
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
-  }, [menu]);
 
   useEffect(onClose, [path]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -57,9 +45,15 @@ export function Sidebar({ open, onClose }) {
   const isActive = (href) => (href === "/admin" ? path === "/admin" : path === href || path.startsWith(href + "/"));
 
   const renderItem = (i) => (
-    <Link key={i.href} href={i.href} className="nav-item" aria-current={isActive(i.href) ? "page" : undefined}>
+    <Link
+      key={i.href}
+      href={i.href}
+      className="nav-item"
+      aria-current={isActive(i.href) ? "page" : undefined}
+      title={collapsed ? i.label : undefined}
+    >
       <Icon name={i.icon} size={18} />
-      <span>{i.label}</span>
+      <span className="label">{i.label}</span>
       {!!i.count && <span className="count-badge">{i.count > 99 ? "99+" : i.count}</span>}
     </Link>
   );
@@ -67,27 +61,20 @@ export function Sidebar({ open, onClose }) {
   return (
     <>
       {open && <div className="sidebar-scrim" onClick={onClose} />}
-      <aside className="sidebar" data-open={open || undefined} aria-label={t("nav.sidebar")}>
+      <aside className="sidebar" data-open={open || undefined} data-collapsed={collapsed || undefined} aria-label={t("nav.sidebar")}>
         <div className="sidebar-brand">
-          <Logo size={34} className="brand-logo" />
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <b>Wall of Frames</b>
-            <span>{data.companyName}</span>
-          </div>
-          <ThemeToggle />
+          <Logo size={28} className="brand-logo" />
+          <span className="sidebar-brand-name">Wall of Frames</span>
         </div>
 
-        <button className="sidebar-search" onClick={openPalette}>
-          <Icon name="search" size={15} />
-          <span>{t("nav.search")}</span>
-          <kbd>⌘K</kbd>
+        <button
+          className="sidebar-collapse-btn"
+          onClick={onToggleCollapsed}
+          aria-label={t("nav.sidebar")}
+          aria-pressed={collapsed}
+        >
+          <Icon name="chevronRight" size={14} style={{ transform: collapsed ? undefined : "rotate(180deg)" }} />
         </button>
-
-        {can("recognition.give") && (
-          <button className="btn btn-filled sidebar-cta" onClick={() => openRecognize()}>
-            <Icon name="sparkles" size={16} /> {t("nav.recognizeSomeone")}
-          </button>
-        )}
 
         <nav className="nav" aria-label={t("nav.mainNavigation")}>
           {main.map(renderItem)}
@@ -104,53 +91,6 @@ export function Sidebar({ open, onClose }) {
             </>
           )}
         </nav>
-
-        <div className="sidebar-me" ref={menuRef}>
-          <button className="me-btn" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-haspopup="menu">
-            <Avatar name={data.me.name} size={34} ring={data.level.color} />
-            <span className="me-text">
-              <b>{data.me.name}</b>
-              <span>
-                <LevelPill name={data.level.name} color={data.level.color} size="sm" />{" "}
-                <span className="num">{t("nav.points", { points: fmt.num(data.balance) })}</span>
-              </span>
-            </span>
-            <Icon name="chevronDown" size={14} style={{ color: "var(--label-3)" }} />
-          </button>
-          {menu && (
-            <div className="popover me-menu" role="menu">
-              <div className="me-menu-head">
-                <b>{data.me.name}</b>
-                <span className="caption">
-                  {data.me.title} · <span style={{ color: data.me.roleColor, fontWeight: 600 }}>{data.me.roleName}</span>
-                </span>
-                {data.level.nextName && (
-                  <div style={{ marginTop: 10 }}>
-                    <div className="progress">
-                      <span style={{ width: `${data.level.progress * 100}%`, background: data.level.color }} />
-                    </div>
-                    <span className="caption">
-                      {t("nav.pointsToNext", { points: fmt.num(data.level.toNext), level: data.level.nextName })}
-                    </span>
-                  </div>
-                )}
-              </div>
-              <div className="menu-sep" />
-              <Link className="menu-item" href={`/people/${data.me.id}`} role="menuitem">
-                <Icon name="person" size={16} /> {t("nav.myProfile")}
-              </Link>
-              <Link className="menu-item" href="/settings" role="menuitem">
-                <Icon name="gear" size={16} /> {t("nav.settings")}
-              </Link>
-              <div className="menu-sep" />
-              <form action={logout}>
-                <button className="menu-item" role="menuitem">
-                  <Icon name="logout" size={16} /> {t("nav.signOut")}
-                </button>
-              </form>
-            </div>
-          )}
-        </div>
       </aside>
     </>
   );

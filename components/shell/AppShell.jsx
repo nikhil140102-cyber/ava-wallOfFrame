@@ -4,16 +4,16 @@ import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AppProvider, useApp } from "./AppContext";
 import { Sidebar } from "./Sidebar";
+import { TopBar } from "./TopBar";
 import { CommandPalette } from "./CommandPalette";
 import { RecognizeSheet } from "./RecognizeSheet";
 import { TabBar } from "./TabBar";
 import { ShortcutsSheet } from "./ShortcutsSheet";
-import { Icon } from "../Icon";
-import { ThemeToggle } from "../ThemeToggle";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { useI18n } from "@/components/I18nProvider";
 import { PulsePopup } from "../PulsePopup";
-import { Logo } from "../Logo";
+
+const COLLAPSE_KEY = "wof_sidebar_collapsed";
 
 function UrlSignals() {
   const params = useSearchParams();
@@ -35,26 +35,29 @@ function UrlSignals() {
 
 function Frame({ children }) {
   const [open, setOpen] = useState(false);
-  const { openPalette } = useApp();
-  const { t } = useI18n();
+  const [collapsed, setCollapsed] = useState(false);
+
+  // Remembered per browser, not per account — purely a layout convenience.
+  useEffect(() => {
+    try {
+      setCollapsed(localStorage.getItem(COLLAPSE_KEY) === "1");
+    } catch {}
+  }, []);
+  function toggleCollapsed() {
+    setCollapsed((c) => {
+      const next = !c;
+      try {
+        localStorage.setItem(COLLAPSE_KEY, next ? "1" : "0");
+      } catch {}
+      return next;
+    });
+  }
+
   return (
     <div className="shell">
-      <Sidebar open={open} onClose={() => setOpen(false)} />
+      <Sidebar open={open} onClose={() => setOpen(false)} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
       <div className="main">
-        <header className="mobile-bar">
-          <button className="icon-btn" onClick={() => setOpen(true)} aria-label={t("nav.openNavigation")}>
-            <Icon name="sidebar" size={20} />
-          </button>
-          <b className="row" style={{ gap: 8 }}>
-            <Logo size={26} className="brand-logo" /> Wall of Frames
-          </b>
-          <span className="row" style={{ gap: 4 }}>
-            <ThemeToggle className="icon-btn" />
-            <button className="icon-btn" onClick={openPalette} aria-label={t("nav.search")}>
-              <Icon name="search" size={20} />
-            </button>
-          </span>
-        </header>
+        <TopBar onOpenMobileSidebar={() => setOpen(true)} />
         <AnnouncementBar />
         {children}
       </div>
